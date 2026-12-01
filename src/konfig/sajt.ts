@@ -206,8 +206,11 @@ export const sajt = {
    */
   uppstartsmote: {
     url: "https://calendly.com/hai-khyte/30min?primary_color=ff9d5a" as string | null,
-    /** Mötets längd i minuter, som det står i Calendly. */
-    minuter: 30,
+    /**
+     * Mötets längd i minuter, som det står i Calendly. 15 sedan 2026-12-01:
+     * mötet i Calendly måste också vara 15 minuter (byt url om det får en ny länk).
+     */
+    minuter: 15,
     /**
      * Var knappen "Boka möte" visas. Sedan 2026-11-12 bara i menyn högst upp
      * (och i mobilmenyn, som öppnas därifrån). Sätt true för att visa den igen.
