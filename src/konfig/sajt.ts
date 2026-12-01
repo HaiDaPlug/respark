@@ -132,10 +132,13 @@ export const sajt = {
    */
   kontaktTelefon: null as string | null,
 
-  /** Vi som står bakom tjänsten (sektionen Team). Namn, roll, bild och telefon fylls i när de finns. */
+  /**
+   * Vi som står bakom tjänsten (sektionen Team). Namn, roll, bild och telefon fylls i när de finns.
+   * Inga telefonnummer sedan 2026-12-01: då visas ingen "Ring oss"-knapp någonstans.
+   */
   team: [
-    { namn: "Erik", roll: "Medgrundare", bild: { src: "/team/erik.jpg", alt: "Erik" }, telefon: "070-932 07 12", epost: "erik@khyte.se" },
-    { namn: "Hai", roll: "Medgrundare", bild: { src: "/team/hai.jpg", alt: "Hai" }, telefon: "070-099 68 38", epost: "hai@khyte.se" },
+    { namn: "Erik", roll: "Medgrundare", bild: { src: "/team/erik.jpg", alt: "Erik" }, telefon: null, epost: "erik@khyte.se" },
+    { namn: "Hai", roll: "Medgrundare", bild: { src: "/team/hai.jpg", alt: "Hai" }, telefon: null, epost: "hai@khyte.se" },
   ] as Teammedlem[],
 
   /**

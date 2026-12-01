@@ -342,7 +342,7 @@ export const texter = {
   /** Sektionen "Vi som står bakom" (sektioner/Team.tsx). */
   team: {
     rubrik: `Vi som står bakom ${p}.`,
-    text: "Vill du hellre prata än läsa? Ring eller mejla oss, så svarar vi själva.",
+    text: "Vill du hellre prata än läsa? Mejla oss, så svarar vi själva.",
     ring: (nummer: string) => `Ring ${nummer}`,
     mejla: "Mejla",
     /** Platshållare per person: vad som saknas i sajt.team. */
@@ -521,7 +521,7 @@ export const texter = {
         },
         {
           fraga: "Fungerar det med mitt bokningssystem?",
-          svar: `Ja. Du tar ut en kundlista ur ditt bokningssystem och lägger in den i ${p}. Det kan alla bokningssystem. Undrar du något om just ditt system? Ring eller mejla oss.`,
+          svar: `Ja. Du tar ut en kundlista ur ditt bokningssystem och lägger in den i ${p}. Det kan alla bokningssystem. Undrar du något om just ditt system? Mejla oss.`,
         },
         {
           fraga: "Är fler sms alltid bättre?",
