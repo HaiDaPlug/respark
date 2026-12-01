@@ -1,3 +1,4 @@
+import { SjalvMotRespark } from "@/komponenter/jamforelse/SjalvMotRespark";
 import { Demovideo } from "@/komponenter/sektioner/Demovideo";
 import { Hero } from "@/komponenter/sektioner/Hero";
 import { KomIgang } from "@/komponenter/sektioner/KomIgang";
@@ -25,6 +26,10 @@ import { Ordmarke } from "@/komponenter/ui/Ordmarke";
  * här förut" (Berattelse) togs bort, eftersom kundcaset berättar samma sak.
  * På mobil finns dessutom en knapprad längst ner (MobilKnappar).
  *
+ * 2026-12-01: "Du kan göra allt själv. Eller låta Respark göra det."
+ * (SjalvMotRespark, från Varför oss) ligger nu även direkt efter stegen i
+ * "Så fungerar det": stegen visar hur, jämförelsen visar jobbet du slipper.
+ *
  * Varje sektion har ett eget jobb och förklarar inte flödet igen. Funktioner
  * och Komplement togs bort 2026-10-20 eftersom de upprepade stegen.
  */
@@ -36,6 +41,8 @@ export default function Startsida() {
         <Hero />
         <Problem />
         <SaFungerarDet />
+        {/* Utan eller med Respark (samma som på Varför oss), direkt efter stegen */}
+        <SjalvMotRespark />
         <Demovideo />
         <Kundcase />
         <Pris />
