@@ -232,8 +232,11 @@ export const sajt = {
      * ingen intresseanmälan längre – den togs bort 2026-10-20.)
      */
     komIgang: null as string | null,
-    /** Inloggning i produkten. null = ingen "Logga in"-länk visas. */
-    loggaIn: null as string | null,
+    /**
+     * Inloggning i produkten. null = ingen "Logga in"-länk visas.
+     * Produkten ligger på app.respark.se sedan 2026-12-02.
+     */
+    loggaIn: "https://app.respark.se/login" as string | null,
     /**
      * Betalsida, t.ex. en Stripe Payment Link. Används bara när priset är
      * "bekraftad" – annars går priskortets knapp till komIgang.

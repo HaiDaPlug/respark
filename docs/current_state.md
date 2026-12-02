@@ -1,6 +1,6 @@
 # Respark – landningssida: nuläge
 
-Senast uppdaterad: 2026-11-19
+Senast uppdaterad: 2026-12-02
 
 One-page-landningssida för Respark: tidigare kunder får automatiska
 påminnelser, och verksamheten ser vilka som kommer tillbaka. Den här
@@ -178,6 +178,15 @@ startsidan scrollar den upp till toppen; från en annan sida navigerar den
 med `scroll={false}` och ställer startsidan högst upp när den har monterats.
 Testat från startsidan, Varför oss, villkoren och integritetspolicyn i 1440
 och 390 px.
+
+## Logga in (2026-12-02)
+
+Produkten ligger på `https://app.respark.se` sedan 2026-12-02. `lankar.loggaIn` i
+`src/konfig/sajt.ts` pekar dit (`https://app.respark.se/login`), så "Logga in"
+syns i menyraden på datorn (från 1024 px) och i menyn på mobilen. Länken har
+`whitespace-nowrap`, annars bröts den på två rader när menyn var trång.
+Kontrollerat i 1024, 1100, 1180, 1280, 1440 och 390 px: en rad, inget som
+sticker ut åt sidan.
 
 ## Så styr du sidan
 
