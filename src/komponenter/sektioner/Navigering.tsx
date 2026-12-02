@@ -119,7 +119,7 @@ export function Navigering({ logga }: { logga: ReactNode }) {
           {sajt.lankar.loggaIn && (
             <a
               href={sajt.lankar.loggaIn}
-              className="hidden rounded-full px-3.5 py-2 text-[0.94rem] font-medium text-ink-soft transition-colors hover:text-ink lg:inline-flex"
+              className="hidden whitespace-nowrap rounded-full px-3.5 py-2 text-[0.94rem] font-medium text-ink-soft transition-colors hover:text-ink lg:inline-flex"
             >
               {t.loggaIn}
             </a>
