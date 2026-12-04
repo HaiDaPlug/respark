@@ -109,7 +109,7 @@ export const sajt = {
   produktnamn: "Respark",
 
   /** Sajtens adress utan avslutande snedstreck. Används i metadata, sitemap och OG-bild. */
-  doman: "https://example.com",
+  doman: "https://www.respark.se",
 
   /** Får sökmotorer indexera sidan? Sätt true först vid lansering. */
   indexera: false,
@@ -158,7 +158,7 @@ export const sajt = {
    * null = inte bestämt: steg 1 och frågorna beskriver då att man laddar upp
    * listan själv, och en platshållare visar var löftet ska stå.
    */
-  uppstartshjalp: null as string | null,
+  uppstartshjalp: "Du börjar med ett kort möte med oss. Där hjälper vi dig att komma igång." as string | null,
 
   /**
    * Färgerna läses in som CSS-variabler i layout.tsx. Ljusa tonerna är
@@ -212,15 +212,16 @@ export const sajt = {
      */
     minuter: 15,
     /**
-     * Var knappen "Boka möte" visas. Sedan 2026-11-12 bara i menyn högst upp
-     * (och i mobilmenyn, som öppnas därifrån). Sätt true för att visa den igen.
+     * Var knappen "Boka möte" visas. Sedan 2026-12-04 även i priskortet, i
+     * avslutningen och i mobilens knapprad: mötet är vägen in, och "Kom igång"
+     * leder till priskortet där knappen står.
      */
     platser: {
       meny: true,
-      priskort: false,
-      avslutning: false,
+      priskort: true,
+      avslutning: true,
       team: false,
-      mobilKnappar: false,
+      mobilKnappar: true,
     },
   },
 
@@ -338,8 +339,9 @@ export const sajt = {
      * (ingen antydd relation) kräver tillstånd eller förbjuder det. Filerna
      * finns i git-historiken. Sätt `logga` igen bara med skriftligt tillstånd.
      *
-     * Sidan påstår INTE att bokningar kommer in av sig själva från något
-     * system – bara att kundlistan fungerar med alla. `webhooks` är en intern
+     * Sedan 2026-12-04 visas bara Bokadirekt: det är systemet som fungerar
+     * i dag. Lägg till ett system här först när det fungerar i produkten.
+     * `webhooks` är en intern
      * anteckning om vad systemen själva erbjuder (lästa 2026-11-17) och visas
      * inte: Bokadirekt (tillägg 199 kr/mån, API & Webhooks 399 kr/mån),
      * EasyPractice, BokaMera och Mindbody har webhooks; Cliniko har API men
@@ -348,13 +350,6 @@ export const sajt = {
      */
     system: [
       { namn: "Bokadirekt", webhooks: true, logga: null },
-      { namn: "EasyPractice", webhooks: true, logga: null },
-      { namn: "BokaMera", webhooks: true, logga: null },
-      { namn: "Timma", webhooks: false, logga: null },
-      { namn: "Cliento", webhooks: false, logga: null },
-      { namn: "Mindbody", webhooks: true, logga: null },
-      { namn: "Fresha", webhooks: false, logga: null },
-      { namn: "Cliniko", webhooks: false, logga: null },
     ] as {
       namn: string;
       webhooks: boolean;

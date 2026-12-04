@@ -1,6 +1,24 @@
 # Respark – landningssida: nuläge
 
-Senast uppdaterad: 2026-12-02
+Senast uppdaterad: 2026-12-04
+
+**Lansering 2026-12-04 (grenen `lansering-bokadirekt`):** sidan säger nu det
+som stämmer i dag.
+
+- **Bokadirekt.** Sidan säger att Respark fungerar med Bokadirekt i dag.
+  Meningarna om att det fungerar med alla bokningssystem är borta, och
+  bilden på Varför oss visar bara Bokadirekt (`sajt.jamforelse.system`).
+  Lägg till ett system först när det fungerar i produkten.
+- **Uppstartsmötet är vägen in.** "Boka uppstartsmöte" står nu i priskortet,
+  i avslutningen och i mobilens knapprad (`sajt.uppstartsmote.platser`).
+  "Kom igång" leder till priskortet, där knappen står. Löftet om hjälp att
+  komma igång är ifyllt (`sajt.uppstartshjalp`).
+- **Sajtens adress** är `https://www.respark.se` (`sajt.doman`), så att
+  delningsbild, kanonisk adress och sitemap pekar rätt.
+- **Kvar att göra:** se punkterna i pull requesten. Villkor och
+  integritetspolicy är fortfarande utkast, mötets längd i Calendly ska
+  stämma med `sajt.uppstartsmote.minuter`, och sidan indexeras inte
+  (`sajt.indexera`).
 
 One-page-landningssida för Respark: tidigare kunder får automatiska
 påminnelser, och verksamheten ser vilka som kommer tillbaka. Den här
