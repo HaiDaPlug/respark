@@ -37,7 +37,7 @@ export const texter = {
     undertitel: "Fler återbesök för behandlare och salonger",
     titel: `${p} – Få tillbaka kunder som inte bokat på länge`,
     beskrivning:
-      "Automatiska sms-påminnelser för behandlare, kliniker och salonger. Kunder som inte bokat på länge får en personlig påminnelse, och du ser vilka som bokar efter utskicket. Du behåller ditt bokningssystem.",
+      "Automatiska sms-påminnelser för behandlare, kliniker och salonger. Kunder som inte bokat på länge får en personlig påminnelse, och du ser vilka som bokar efter utskicket. Fungerar med Bokadirekt.",
   },
 
   meny: {
@@ -158,7 +158,7 @@ export const texter = {
     steg: [
       {
         titel: "Lägg in dina kunder",
-        text: "En lista från bokningssystemet du redan har. Inget att byta.",
+        text: "Listor från Bokadirekt, som du redan har. Inget att byta.",
       },
       {
         titel: "Välj när sms:en ska gå ut",
@@ -177,7 +177,7 @@ export const texter = {
     vyer: {
       kunder: {
         titel: "Dina kunder",
-        lista: "Listan från ditt bokningssystem",
+        lista: "Listan från Bokadirekt",
         klar: "Klar",
         senast: (manad: string) => `Senast här i ${manad}`,
       },
@@ -280,7 +280,11 @@ export const texter = {
     lista: [
       {
         fraga: "Måste jag byta bokningssystem?",
-        svar: "Nej. Du behåller ditt bokningssystem och bokar precis som i dag.",
+        svar: "Nej. Har du Bokadirekt behåller du det och bokar precis som i dag.",
+      },
+      {
+        fraga: "Fungerar det med mitt bokningssystem?",
+        svar: `I dag fungerar ${p} med Bokadirekt. Har du ett annat bokningssystem? Boka ett möte med oss, så pratar vi om det.`,
       },
       {
         fraga: "Blir inte kunderna störda?",
@@ -290,7 +294,7 @@ export const texter = {
         fraga: "Hur får jag in mina kunder?",
         svar: [
           sajt.uppstartshjalp,
-          "Du tar ut en lista över dina kunder från bokningssystemet, till exempel Bokadirekt, och lägger in den. Listan behöver namn, mobilnummer och när kunden var hos dig senast.",
+          "Du tar ut två listor från Bokadirekt och lägger in dem: en med dina kunder och en med deras bokningar.",
         ]
           .filter(Boolean)
           .join(" "),
@@ -406,7 +410,7 @@ export const texter = {
         fore: "Ditt bokningssystem påminner om bokade tider.",
         markerad: `${p} får kunden att boka igen.`,
       },
-      text: `${p} fungerar med det system du redan har. Inget att byta.`,
+      text: `${p} fungerar med Bokadirekt i dag. Inget att byta.`,
       /** Knappen som scrollar ner till scenen med kundlistan och kalendern. */
       seHur: "Se hur det fungerar",
     },
@@ -415,14 +419,13 @@ export const texter = {
     navet: {
       kundlista: "Din kundlista",
       /**
-       * Under bilden. Säger bara det som stämmer i dag (2026-11-18): kundlistan
-       * fungerar med alla system. Inget om att bokningar kommer in av sig
-       * själva via kopplingar – lägg bara till det när det är bekräftat.
+       * Under bilden. Säger bara det som stämmer i dag (2026-12-04): det
+       * fungerar med Bokadirekt. Nämn inget annat system förrän det fungerar.
        */
-      forklaring: `Du tar ut en kundlista ur ditt bokningssystem och lägger in den i ${p}. Det kan alla bokningssystem.`,
-      fotnot: `Exempel på bokningssystem. ${p} har inget samarbete med företagen.`,
+      forklaring: `Du tar ut dina listor ur Bokadirekt och lägger in dem i ${p}.`,
+      fotnot: `${p} är en egen tjänst och har inget samarbete med Bokadirekt.`,
       beskrivning: (system: string) =>
-        `${p} i mitten. Runt omkring snurrar bokningssystem, till exempel ${system}, och en kundlista. Små prickar går från dem in till ${p}.`,
+        `${p} i mitten. Runt omkring snurrar ${system} och en kundlista. Små prickar går från dem in till ${p}.`,
     },
 
     /**
@@ -502,7 +505,7 @@ export const texter = {
           "Hittar kunderna som inte har bokat",
           "Skickar sms på dagarna du har valt",
           "Visar vem som bokade, och vilken dag som fungerar bäst",
-          "Fungerar med ditt bokningssystem",
+          "Fungerar med Bokadirekt",
         ],
       },
     },
@@ -517,11 +520,11 @@ export const texter = {
         },
         {
           fraga: "Måste jag byta bokningssystem?",
-          svar: "Nej. Du behåller ditt bokningssystem och bokar precis som i dag.",
+          svar: "Nej. Har du Bokadirekt behåller du det och bokar precis som i dag.",
         },
         {
           fraga: "Fungerar det med mitt bokningssystem?",
-          svar: `Ja. Du tar ut en kundlista ur ditt bokningssystem och lägger in den i ${p}. Det kan alla bokningssystem. Undrar du något om just ditt system? Mejla oss.`,
+          svar: `I dag fungerar ${p} med Bokadirekt. Har du ett annat bokningssystem? Boka ett möte med oss, så pratar vi om det.`,
         },
         {
           fraga: "Är fler sms alltid bättre?",
