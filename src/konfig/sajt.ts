@@ -167,8 +167,8 @@ export const sajt = {
     momsnr: null as string | null,
     /** Postadress, en rad per element. */
     adress: null as string[] | null,
-    /** Adressen för frågor om företaget och om personuppgifter. null = teamets adresser visas. */
-    epost: null as string | null,
+    /** Adressen för frågor om företaget och om personuppgifter (ägarens val 2026-12-06). null = teamets adresser visas. */
+    epost: "hai@khyte.se" as string | null,
   },
 
   /**

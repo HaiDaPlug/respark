@@ -24,7 +24,7 @@ export async function Sidfot() {
   const lankKlass = "inline-block py-1 text-ink-soft transition-colors hover:text-ink";
   const telefon = kontaktTelefon();
   const lankar = texter.meny.lankar.filter((l) => visaKontakt() || l.href !== `/#${ankare.kontakt}`);
-  const { namn: foretag, webbplats, orgnr } = foretagsuppgifter();
+  const { namn: foretag, webbplats } = foretagsuppgifter();
 
   return (
     <footer className="bg-sand">
@@ -88,7 +88,7 @@ export async function Sidfot() {
       </Behallare>
 
       <Behallare className="border-t border-ink/10 py-5 text-[0.84rem] text-ink-soft">
-        {/* Vem som tillhandahåller tjänsten – öppet, med länk till företaget och org.nr när det är bekräftat */}
+        {/* Vem som tillhandahåller tjänsten, med länk till företaget. Organisationsnumret står bara på /foretagsuppgifter, inte på varje sida. */}
         <p>
           © {ar} {sajt.produktnamn}
           {foretag && (
@@ -105,7 +105,6 @@ export async function Sidfot() {
               .
             </>
           )}
-          {orgnr && <> {t.orgnr(orgnr)}</>}
         </p>
       </Behallare>
 

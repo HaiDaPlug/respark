@@ -3,8 +3,15 @@ import { sajt } from "@/konfig/sajt";
 import { foretagsuppgifter } from "@/lib/foretag";
 import { Juridiksida } from "@/komponenter/sektioner/Juridiksida";
 
+/**
+ * Sidan är öppen och länkad från sidfoten, men sökmotorer ombeds att inte
+ * ta med den: för en enskild firma är organisationsnumret ägarens
+ * personnummer, och det ska inte spridas mer än lagen kräver. Det hindrar
+ * inte den som läser sidan från att se uppgifterna.
+ */
 export const metadata: Metadata = {
   title: `Företagsuppgifter – ${sajt.produktnamn}`,
+  robots: { index: false, follow: false },
 };
 
 /**

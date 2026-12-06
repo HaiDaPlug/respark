@@ -576,7 +576,6 @@ export const texter = {
     rubrikJuridik: "Information",
     integritet: "Integritetspolicy",
     foretagsuppgifter: "Företagsuppgifter",
-    orgnr: (nummer: string) => `Org.nr ${nummer}`,
     /** Längst ner, före företagets namn: "Respark är en tjänst som tillhandahålls av Khyte Automations." */
     tillhandahallsAv: (produkt: string) => `${produkt} är en tjänst som tillhandahålls av`,
   },
