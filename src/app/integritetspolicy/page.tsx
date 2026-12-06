@@ -11,6 +11,13 @@ export const metadata: Metadata = {
 const MANADER_UTAN_KONTAKT = 12;
 
 /**
+ * Dagen då Vercel Inc., Calendly LLC och Google LLC senast lästes som aktiva
+ * i förteckningen på dataprivacyframework.gov/list. Kontrollera igen minst en
+ * gång om året och när en leverantör byts, och ändra datumet då.
+ */
+const DPF_KONTROLLERAD = "6 december 2026";
+
+/**
  * Gäller WEBBPLATSEN, inte tjänsten: avtalet och personuppgiftsbiträdesavtalet
  * för tjänsten lämnas vid uppstarten (beslut 2026-12-06).
  *
@@ -119,7 +126,11 @@ export default function Integritetspolicy() {
                 <li>Calendly, som sköter bokningen av möten.</li>
                 <li>Google, som tillhandahåller vår e-post.</li>
               </ul>
-              {/* ÖVERFÖRING */}
+              <p>
+                De tre är amerikanska företag, och uppgifterna kan därför behandlas i USA. Alla tre är anslutna
+                till EU–U.S. Data Privacy Framework, som enligt EU-kommissionens beslut ger en skyddsnivå som
+                motsvarar den inom EU (kontrollerat i den officiella förteckningen {DPF_KONTROLLERAD}).
+              </p>
             </>
           ),
         },
