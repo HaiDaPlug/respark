@@ -72,7 +72,7 @@ export type Kundcase = {
   resultat: Kundresultat[];
   /**
    * Hur siffrorna räknades, i en eller två korta meningar under siffrorna.
-   * Säg vad som räknades – och att det inte bevisar att sms:et orsakade
+   * Säg vad som räknades – och att det inte bevisar att SMS:et orsakade
    * bokningen.
    */
   matning?: string;
@@ -109,10 +109,10 @@ export const sajt = {
   produktnamn: "Respark",
 
   /** Sajtens adress utan avslutande snedstreck. Används i metadata, sitemap och OG-bild. */
-  doman: "https://example.com",
+  doman: "https://www.respark.se",
 
-  /** Får sökmotorer indexera sidan? Sätt true först vid lansering. */
-  indexera: false,
+  /** Får sökmotorer indexera sidan? På sedan lanseringen 2026-12-06. */
+  indexera: true,
 
   /**
    * Visar tydligt markerade platshållare för material som saknas (kundcitat,
@@ -142,15 +142,33 @@ export const sajt = {
   ] as Teammedlem[],
 
   /**
-   * Bolaget som erbjuder tjänsten, längst ner i sidfoten ("En tjänst från …").
-   * null = visas inte. Fyll bara i org.nr och adress när de är bekräftade.
-   * Namnet är avstängt sedan 2026-11-12 (sätt "Khyte" för att visa det igen).
+   * Den som tillhandahåller tjänsten: i sidfoten ("Respark är en tjänst som
+   * tillhandahålls av …") och på sidan /foretagsuppgifter. Respark är en
+   * produkt, inget eget bolag: Khyte Automations är en enskild
+   * näringsverksamhet (beslut 2026-12-06). Skriv aldrig "AB".
+   *
+   * null = raden visas inte. Fyll bara i det som är bekräftat – hitta inte på
+   * adress, organisationsnummer eller momsnummer.
+   *
+   * Adressen, organisationsnumret och momsnumret skrivs INTE här: för en
+   * enskild firma är de ägarens personliga uppgifter och ska inte ligga i
+   * koden. De sätts som miljövariabler i Vercel och läses i lib/foretag.ts:
+   * FORETAG_ADRESS (rader åtskilda med |), FORETAG_ORGNR, FORETAG_MOMSNR,
+   * FORETAG_EPOST. Fälten nedan används bara om variabeln saknas.
    */
   foretag: {
-    namn: null as string | null,
+    namn: "Khyte Automations" as string | null,
+    /** Företagsformen, efter namnet på /foretagsuppgifter. */
+    form: "enskild näringsverksamhet" as string | null,
     /** Bolagets webbplats. Namnet blir en länk dit. */
     webbplats: "https://khyte.se" as string | null,
+    /** För en enskild firma är organisationsnumret ägarens personnummer: ägarens beslut om det ska stå här. */
     orgnr: null as string | null,
+    momsnr: null as string | null,
+    /** Postadress, en rad per element. */
+    adress: null as string[] | null,
+    /** Adressen för frågor om företaget och om personuppgifter (ägarens val 2026-12-06). null = teamets adresser visas. */
+    epost: "hai@khyte.se" as string | null,
   },
 
   /**
@@ -158,7 +176,7 @@ export const sajt = {
    * null = inte bestämt: steg 1 och frågorna beskriver då att man laddar upp
    * listan själv, och en platshållare visar var löftet ska stå.
    */
-  uppstartshjalp: null as string | null,
+  uppstartshjalp: "Du börjar med ett kort möte med oss. Där hjälper vi dig att komma igång." as string | null,
 
   /**
    * Färgerna läses in som CSS-variabler i layout.tsx. Ljusa tonerna är
@@ -207,17 +225,20 @@ export const sajt = {
   uppstartsmote: {
     url: "https://calendly.com/hai-khyte/30min?primary_color=ff9d5a" as string | null,
     /**
-     * Mötets längd i minuter, som det står i Calendly. 15 sedan 2026-12-01:
-     * mötet i Calendly måste också vara 15 minuter (byt url om det får en ny länk).
+     * Mötets längd i minuter, som det står i Calendly: 30 (länken är
+     * Calendlys 30-minutersmöte). Ändra bara tillsammans med mötet i Calendly.
      */
-    minuter: 15,
+    minuter: 30,
     /**
-     * Var knappen "Boka möte" visas. Sedan 2026-11-12 bara i menyn högst upp
-     * (och i mobilmenyn, som öppnas därifrån). Sätt true för att visa den igen.
+     * Var en egen knapp "Boka möte" visas BREDVID "Kom igång". Sedan
+     * 2026-12-06 öppnar "Kom igång" själv bokningen (KomIgangKnapp), så en
+     * knapp till på samma plats vore samma sak två gånger: av i menyn och i
+     * mobilens knapprad. Priskortet har bara den här knappen, och avslutningen
+     * visar den alltid i kortet för Bokadirekt (avslutning används inte längre).
      */
     platser: {
-      meny: true,
-      priskort: false,
+      meny: false,
+      priskort: true,
       avslutning: false,
       team: false,
       mobilKnappar: false,
@@ -244,7 +265,7 @@ export const sajt = {
     betalning: null as string | null,
   },
 
-  /** Priset sedan 2026-10-24: 695 kr per månad exkl. moms, 100 sms, upp till 25 sparas till nästa månad. */
+  /** Priset sedan 2026-10-24: 695 kr per månad exkl. moms, 100 SMS, upp till 25 sparas till nästa månad. */
   pris: {
     visning: "bekraftad" as Prisvisning,
     /** Ordinarie pris i kronor. 0 = inte beslutat (syns bara när visning inte är "dold"). */
@@ -253,16 +274,23 @@ export const sajt = {
     period: "månad",
     /** Visas efter priset. */
     momstext: "exkl. moms",
-    /** Antal sms som ingår per period. 0 = inte beslutat. */
+    /** Antal SMS som ingår per period. 0 = inte beslutat. */
     inkluderadeSms: 100,
-    /** Hur många oanvända sms som högst följer med till nästa period. 0 = inga. */
-    sparadeSms: 25,
+    /** Hur många oanvända SMS som högst följer med till nästa period. 0 = inga. */
+    sparadeSms: 0,
     /** true = "N SMS ingår per månad", false = "N SMS ingår". */
     smsPerPeriod: true,
     /** Pris per extra SMS-del i kronor. null = visas inte. Kostnaden är inte verifierad. */
     pafyllningPerSms: null as number | null,
     /** Ingen bindningstid – kunden kan avsluta när den vill. Bekräftat 2026-10-23. */
     ingenBindningstid: true,
+    /**
+     * Erbjudandet till den som anmäler intresse med ett annat bokningssystem
+     * än Bokadirekt (beslut 2026-12-06): rabatt på det ordinarie priset under
+     * de första månaderna, räknat från att abonnemanget startar, när systemet
+     * har fått stöd. Gäller inte extra SMS. null = erbjudandet visas inte.
+     */
+    intresseerbjudande: { rabattProcent: 25, manader: 6 } as { rabattProcent: number; manader: number } | null,
     /** Gratis provperiod i dagar. null = inte bestämd (en platshållare visar var den ska stå). */
     provperiodDagar: null as number | null,
   },
@@ -288,7 +316,7 @@ export const sajt = {
       kund: "Osteopaticentrum",
       verksamhet: "Osteopati i Borås",
       problem: "Patienterna mådde bättre och tänkte boka igen. Men alla bokade inte en ny tid.",
-      losning: "Ett sms med Mattias egna ord några dagar efter besöket, med en länk för att boka.",
+      losning: "Ett SMS med Mattias egna ord några dagar efter besöket, med en länk för att boka.",
       logotyp: { src: "/kundcase/osteopaticentrum-logga.png", alt: "Osteopaticentrum", bredd: 696, hojd: 283 },
       citat: {
         text: "Det handlar inte bara om att fylla kalendern, utan också om att skapa kontinuitet, bygga förtroende och hjälpa kunden att prioritera sitt välmående.",
@@ -299,17 +327,17 @@ export const sajt = {
       resultat: [
         {
           varde: "36",
-          etikett: "bokningar från patienter som hade fått ett sms",
+          etikett: "bokningar från patienter som hade fått ett SMS",
           period: "Mätt under 30 dagar.",
         },
         {
           varde: "358",
-          etikett: "patienter fick ett sms under samma 30 dagar",
+          etikett: "patienter fick ett SMS under samma 30 dagar",
           period: "Mätt under 30 dagar.",
         },
       ],
       matning:
-        "Så räknade vi: en bokning räknas om patienten hade fått ett sms och bokade inom 30 dagar efter det. Några hade kanske bokat ändå.",
+        "Så räknade vi: en bokning räknas om patienten hade fått ett SMS och bokade inom 30 dagar efter det. Några hade kanske bokat ändå.",
       /** Mattias video läggs här när den finns och han har godkänt den. */
       video: null,
     },
@@ -338,8 +366,9 @@ export const sajt = {
      * (ingen antydd relation) kräver tillstånd eller förbjuder det. Filerna
      * finns i git-historiken. Sätt `logga` igen bara med skriftligt tillstånd.
      *
-     * Sidan påstår INTE att bokningar kommer in av sig själva från något
-     * system – bara att kundlistan fungerar med alla. `webhooks` är en intern
+     * Sedan 2026-12-04 visas bara Bokadirekt: det är systemet som fungerar
+     * i dag. Lägg till ett system här först när det fungerar i produkten.
+     * `webhooks` är en intern
      * anteckning om vad systemen själva erbjuder (lästa 2026-11-17) och visas
      * inte: Bokadirekt (tillägg 199 kr/mån, API & Webhooks 399 kr/mån),
      * EasyPractice, BokaMera och Mindbody har webhooks; Cliniko har API men
@@ -348,13 +377,6 @@ export const sajt = {
      */
     system: [
       { namn: "Bokadirekt", webhooks: true, logga: null },
-      { namn: "EasyPractice", webhooks: true, logga: null },
-      { namn: "BokaMera", webhooks: true, logga: null },
-      { namn: "Timma", webhooks: false, logga: null },
-      { namn: "Cliento", webhooks: false, logga: null },
-      { namn: "Mindbody", webhooks: true, logga: null },
-      { namn: "Fresha", webhooks: false, logga: null },
-      { namn: "Cliniko", webhooks: false, logga: null },
     ] as {
       namn: string;
       webhooks: boolean;

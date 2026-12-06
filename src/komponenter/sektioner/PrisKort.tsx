@@ -152,7 +152,6 @@ export function PrisKort() {
             </li>
           ))}
         </ul>
-        {visaBelopp && <p className="mt-7 text-[0.85rem] leading-relaxed text-ink-soft">{t.smsNotis}</p>}
       </div>
     </div>
   );

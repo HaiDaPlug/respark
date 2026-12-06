@@ -4,10 +4,10 @@ import { bokningsUrl } from "./bokning";
 const farger = { bakgrund: "#FAF8F5", text: "#292522", accentMork: "#86603F" };
 
 describe("bokningsUrl", () => {
-  it("lägger till färgerna utan # och döljer Calendlys cookie-ruta", () => {
+  it("lägger till färgerna utan # och låter Calendlys egen fråga om kakor vara kvar", () => {
     const u = new URL(bokningsUrl("https://calendly.com/exempel/30min", farger));
     expect(u.origin + u.pathname).toBe("https://calendly.com/exempel/30min");
-    expect(u.searchParams.get("hide_gdpr_banner")).toBe("1");
+    expect(u.searchParams.has("hide_gdpr_banner")).toBe(false);
     expect(u.searchParams.get("background_color")).toBe("faf8f5");
     expect(u.searchParams.get("text_color")).toBe("292522");
     expect(u.searchParams.get("primary_color")).toBe("86603f");

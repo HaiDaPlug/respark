@@ -3,13 +3,13 @@
 /**
  * Kundlistan som somnar och vaknar, och kalendern som fylls (jämförelsesidan,
  * 2026-11-16). Ersatte scenen med två telefoner: den visade kundens skärm
- * med tre sms, vilket kunde se ut som tjat. Den här visar ägarens sida – det
+ * med tre SMS, vilket kunde se ut som tjat. Den här visar ägarens sida – det
  * man köper Respark för.
  *
  * Scenen fastnar under menyn, och scrollen är tiden:
  *   1  Kunderna glömmer att boka   kunderna i listan bleknar en i taget och
  *                                   får "Inte bokat på ett tag"
- *   2  Respark skickar sms          en kund i taget får "Sms skickat", och
+ *   2  Respark skickar SMS          en kund i taget får "SMS skickat", och
  *                                   de som bokar lyser upp: "Bokat igen"
  *                                   med en gnista. Alla bokar inte (bokar:
  *                                   false i texterna) – bilden ska inte se
@@ -45,7 +45,7 @@ const SCROLL_VH = 200;
 /**
  * Tiden, som andel av scrollen (0–1):
  * kund i bleknar vid SOMNAR_START + i · SOMNAR_STEG,
- * får sitt sms vid VAKNAR_START + i · VAKNAR_STEG och bokar BOKAR_EFTER senare.
+ * får sitt SMS vid VAKNAR_START + i · VAKNAR_STEG och bokar BOKAR_EFTER senare.
  * Efter den sista bokningen står scenen kvar till slutet.
  */
 const SOMNAR_START = 0.04;
@@ -77,7 +77,7 @@ const mjuk = [0.22, 1, 0.36, 1] as const;
 
 type Kundlage = "nojd" | "inaktiv" | "skickat" | "bokat";
 
-/** Var kund i befinner sig vid tiden t. En kund som inte bokar stannar på "Sms skickat". */
+/** Var kund i befinner sig vid tiden t. En kund som inte bokar stannar på "SMS skickat". */
 function kundlage(t: number, i: number, bokar: boolean): Kundlage {
   const vaknar = VAKNAR_START + i * VAKNAR_STEG;
   if (bokar && t >= vaknar + BOKAR_EFTER) return "bokat";

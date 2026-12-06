@@ -17,10 +17,10 @@ import { Phone } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { ankare, texter } from "@/innehall/texter";
 import { klass } from "@/lib/klass";
-import { komIgangEtikett, komIgangHref, kontaktTelefon, telefonHref } from "@/lib/lankar";
+import { komIgangEtikett, kontaktTelefon, telefonHref } from "@/lib/lankar";
 import { sajt } from "@/konfig/sajt";
-import { BokaMoteKnapp } from "@/komponenter/Bokning";
-import { KnappLank, knappKlasser } from "@/komponenter/ui/Knapp";
+import { BokaMoteKnapp, KomIgangKnapp } from "@/komponenter/Bokning";
+import { knappKlasser } from "@/komponenter/ui/Knapp";
 
 function lyssna(andrad: () => void) {
   window.addEventListener("scroll", andrad, { passive: true });
@@ -70,9 +70,9 @@ export function MobilKnappar() {
             {texter.bokning.kort}
           </BokaMoteKnapp>
         )}
-        <KnappLank href={komIgangHref()} pil className="min-w-0 flex-1 px-3">
+        <KomIgangKnapp className="min-w-0 flex-1 px-3">
           {telefon || bokning ? t.komIgang : komIgangEtikett()}
-        </KnappLank>
+        </KomIgangKnapp>
       </div>
     </div>
   );

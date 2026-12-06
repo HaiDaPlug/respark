@@ -1,23 +1,26 @@
 import { Check } from "lucide-react";
+import type { ReactNode } from "react";
 import { ankare, texter } from "@/innehall/texter";
 import { sajt } from "@/konfig/sajt";
-import { komIgangEtikett, komIgangHref, kontaktTelefon, telefonHref } from "@/lib/lankar";
+import { intresseAdresser, intresseHref, kontaktTelefon, telefonHref } from "@/lib/lankar";
+import { antalMedBokstaver, kronor, rabatteratPris } from "@/lib/pris";
 import { BokaMoteKnapp } from "@/komponenter/Bokning";
 import { Behallare } from "@/komponenter/ui/Behallare";
 import { Gnista3D } from "@/komponenter/ui/Gnista3D";
 import { KnappLank } from "@/komponenter/ui/Knapp";
 
 /**
- * Avslutningen: ett mörkt band över hela bredden med en stor rubrik och en
- * enda knapp. Den speglar heron (också över hela bredden, rubriken lika stor),
- * så att sidan börjar och slutar likadant. Knappen leder till registreringen,
- * eller till prisdelen tills den finns (se komIgangHref). Intresseformuläret
- * som låg här togs bort 2026-10-20.
+ * Avslutningen: ett mörkt band över hela bredden med en stor rubrik. Den
+ * speglar heron (också över hela bredden, rubriken lika stor), så att sidan
+ * börjar och slutar likadant.
  *
- * Under texten står det som sänker tröskeln (provperiod, ingen bindningstid),
- * och finns ett nummer kan besökaren ringa i stället. Bredvid "Kom igång"
- * kan "Boka uppstartsmöte" stå (sajt.uppstartsmote.platser.avslutning, av
- * sedan 2026-11-12).
+ * Under rubriken står de två vägarna in (2026-12-06), sida vid sida: den som
+ * har Bokadirekt bokar ett uppstartsmöte, den som har ett annat
+ * bokningssystem anmäler intresse med ett mejl (intresseHref – inget
+ * formulär, webbplatsen tar inte emot några uppgifter själv). Ingen väg leder
+ * till registrering eller betalning. Under korten står det som sänker
+ * tröskeln (provperiod, ingen bindningstid), och finns ett nummer kan
+ * besökaren ringa i stället.
  *
  * Till höger om rubrikens nedre rader svävar loggans gnista i 3D (Gnista3D,
  * 2026-11-10), i det varma skenet – samma gnista som flyger in i telefonen i
@@ -27,6 +30,9 @@ import { KnappLank } from "@/komponenter/ui/Knapp";
 export function KomIgang() {
   const t = texter.komIgang;
   const telefon = kontaktTelefon();
+  const intresse = intresseHref();
+  const adresser = intresseAdresser();
+  const erbjudande = sajt.pris.visning === "bekraftad" ? sajt.pris.intresseerbjudande : null;
   return (
     <section
       id={ankare.komIgang}
@@ -46,34 +52,79 @@ export function KomIgang() {
           </h2>
           <Gnista3D className="absolute right-0 -bottom-3 hidden size-36 md:block lg:size-48 xl:size-52" />
         </div>
-        <div className="mt-10 flex flex-col gap-6 border-t border-bg/15 pt-8 sm:flex-row sm:items-end sm:justify-between lg:mt-14">
-          <div>
-            <p className="text-lead text-bg/75">{t.text}</p>
-            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-[0.95rem] font-medium text-bg">
+        <div className="mt-10 border-t border-bg/15 pt-8 lg:mt-14">
+          <h3 className="font-display text-[1.45rem] font-bold tracking-[-0.025em] text-bg">{t.fraga}</h3>
+          <p className="mt-2 text-lead text-bg/75">{t.text}</p>
+
+          {/* De två vägarna in. Staplade på mobil, sida vid sida från md. */}
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <Vag rubrik={t.bokadirekt.rubrik} text={t.bokadirekt.text}>
+              <BokaMoteKnapp variant="ljus" storlek="lg" className="max-sm:w-full" />
+            </Vag>
+            {intresse && (
+              <Vag rubrik={t.annat.rubrik} text={t.annat.text}>
+                {erbjudande && (
+                  <div className="mb-6 border-l-2 border-accent-light pl-4">
+                    <p className="font-semibold text-bg">
+                      {t.annat.erbjudande(erbjudande.rabattProcent, antalMedBokstaver(erbjudande.manader))}
+                    </p>
+                    <p className="mt-2 text-[0.88rem] text-bg/65">
+                      {t.annat.erbjudandeVillkor(
+                        kronor(sajt.pris.ordinarie),
+                        kronor(rabatteratPris(sajt.pris.ordinarie, erbjudande.rabattProcent)),
+                        sajt.pris.period,
+                        sajt.pris.momstext,
+                      )}
+                    </p>
+                  </div>
+                )}
+                <KnappLank href={intresse} variant="kontur" storlek="lg" pil className="max-sm:w-full">
+                  {t.annat.knapp}
+                </KnappLank>
+                <p className="mt-3 text-[0.88rem] text-bg/65">
+                  {t.annat.ellerMejla}{" "}
+                  {adresser.map((adress, i) => (
+                    <span key={adress}>
+                      {i > 0 && " eller "}
+                      <a href={`mailto:${adress}`} className="text-bg underline decoration-bg/30 underline-offset-4 hover:decoration-bg">
+                        {adress}
+                      </a>
+                    </span>
+                  ))}
+                  .
+                </p>
+              </Vag>
+            )}
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1.5 text-[0.95rem] font-medium text-bg">
               {sajt.pris.provperiodDagar && <Trygghet>{texter.pris.trygghet.provperiod(sajt.pris.provperiodDagar)}</Trygghet>}
               {sajt.pris.ingenBindningstid && <Trygghet>{texter.pris.trygghet.bindning}</Trygghet>}
             </ul>
-          </div>
-          {/* På mobil staplade i full bredd ("Kom igång" först, "Ring oss" sist), annars på en rad */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
             {telefon && (
               <a
                 href={telefonHref(telefon)}
-                className="py-2 font-semibold text-bg underline decoration-bg/30 underline-offset-[6px] transition-colors hover:decoration-bg max-sm:order-last max-sm:self-center"
+                className="py-2 font-semibold text-bg underline decoration-bg/30 underline-offset-[6px] transition-colors hover:decoration-bg"
               >
                 {texter.mobilKnappar.ring}
               </a>
             )}
-            {sajt.uppstartsmote.platser.avslutning && (
-              <BokaMoteKnapp variant="kontur" storlek="lg" className="max-sm:w-full" />
-            )}
-            <KnappLank href={komIgangHref()} variant="ljus" storlek="lg" pil className="max-sm:order-first max-sm:w-full">
-              {komIgangEtikett()}
-            </KnappLank>
           </div>
         </div>
       </Behallare>
     </section>
+  );
+}
+
+/** En väg in: ett kort på den mörka ytan med rubrik, en mening och knappen längst ner. */
+function Vag({ rubrik, text, children }: { rubrik: string; text: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col rounded-[1.75rem] bg-bg/[0.06] p-6 ring-1 ring-bg/15 sm:p-8">
+      <h4 className="font-display text-[1.2rem] font-bold tracking-[-0.02em] text-bg">{rubrik}</h4>
+      <p className="mt-2 text-bg/75">{text}</p>
+      <div className="mt-auto pt-6">{children}</div>
+    </div>
   );
 }
 

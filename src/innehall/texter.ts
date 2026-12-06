@@ -8,12 +8,12 @@
  * - ELI5 (2026-10-23): skriv så att en femåring förstår. Vardagsord, korta
  *   meningar, en sak i taget och konkreta exempel. Inga facktermer
  *   (utskick, import, kolumner, återbesök, uppföljning) och inget bildspråk
- *   (faller mellan stolarna, egen röst). Hellre "sms" än "påminnelse" när
+ *   (faller mellan stolarna, egen röst). Hellre "SMS" än "påminnelse" när
  *   det är tydligare.
  * - Sälj resultatet (kunder som kommer tillbaka), inte tekniken.
  * - Lova aldrig bokningar, avkastning eller integrationer som inte finns.
- * - Skriv "bokningar efter sms:et", aldrig att ett sms orsakade en bokning.
- * - "sms" med gemener, som Språkrådet rekommenderar.
+ * - Skriv "bokningar efter SMS:et", aldrig att ett SMS orsakade en bokning.
+ * - "SMS" med gemener, som Språkrådet rekommenderar.
  */
 import { sajt } from "@/konfig/sajt";
 
@@ -37,7 +37,7 @@ export const texter = {
     undertitel: "Fler återbesök för behandlare och salonger",
     titel: `${p} – Få tillbaka kunder som inte bokat på länge`,
     beskrivning:
-      "Automatiska sms-påminnelser för behandlare, kliniker och salonger. Kunder som inte bokat på länge får en personlig påminnelse, och du ser vilka som bokar efter utskicket. Du behåller ditt bokningssystem.",
+      "Automatiska SMS-påminnelser för behandlare, kliniker och salonger. Kunder som inte bokat på länge får en personlig påminnelse, och du ser vilka som bokar efter utskicket. Fungerar med Bokadirekt.",
   },
 
   meny: {
@@ -67,7 +67,7 @@ export const texter = {
      * En rad under rubriken som säger vad tjänsten är, så att besökaren
      * förstår det inom de första sekunderna. Berättelsen lever kvar i rubriken.
      */
-    kategori: "Respark skickar ett sms till kunder som inte har varit hos dig på ett tag.",
+    kategori: "Respark skickar ett SMS till kunder som inte har varit hos dig på ett tag.",
     /** Namnet på pilen nedåt i heron, för skärmläsare (pilen har ingen synlig text). */
     lasVidare: "Läs vidare",
     partner: (forbund: string) => `Särskilt erbjudande för medlemmar i ${forbund}`,
@@ -80,14 +80,14 @@ export const texter = {
     avsandare: "Din verksamhet",
     bokningslank: "boka.dinverksamhet.se",
     sms: "Hej Anna! Det var ett tag sedan vi sågs. Välkommen att boka en ny tid hos oss.",
-    status: { inaktiv: "Inte bokat på ett tag", skickat: "Sms skickat", bokat: "Bokat igen" },
+    status: { inaktiv: "Inte bokat på ett tag", skickat: "SMS skickat", bokat: "Bokat igen" },
     /** Låsskärmen i heron. */
     lasskarm: { klocka: "9:41", datum: "tisdag 10 juni", app: "Meddelanden", nar: "nu" },
-    /** Kundkortet som svävar bredvid telefonen i heron. Det byter status när sms:et kommer. */
+    /** Kundkortet som svävar bredvid telefonen i heron. Det byter status när SMS:et kommer. */
     kund: { namn: "Anna Lindqvist", initialer: "AL" },
     /**
      * Kunderna i produktbilderna i "Så fungerar det" (illustrationer/StegVyer.tsx):
-     * när de var hos dig senast och när de bokade igen efter sms:et.
+     * när de var hos dig senast och när de bokade igen efter SMS:et.
      */
     kunder: [
       { initialer: "AL", namn: "Anna Lindqvist", senast: "december", bokade: "14 mars" },
@@ -95,7 +95,7 @@ export const texter = {
       { initialer: "SK", namn: "Sara Karlsson", senast: "oktober", bokade: "21 mars" },
     ],
     heroBeskrivning:
-      "Exempel: en påminnelse från verksamheten plingar in på Annas telefon: Hej Anna! Det var ett tag sedan vi sågs. Välkommen att boka en ny tid hos oss. Efter sms:et står det Bokat igen vid Anna.",
+      "Exempel: en påminnelse från verksamheten plingar in på Annas telefon: Hej Anna! Det var ett tag sedan vi sågs. Välkommen att boka en ny tid hos oss. Efter SMS:et står det Bokat igen vid Anna.",
   },
 
   /**
@@ -158,15 +158,15 @@ export const texter = {
     steg: [
       {
         titel: "Lägg in dina kunder",
-        text: "En lista från bokningssystemet du redan har. Inget att byta.",
+        text: "Listor från Bokadirekt, som du redan har. Inget att byta.",
       },
       {
-        titel: "Välj när sms:en ska gå ut",
+        titel: "Välj när SMS:en ska gå ut",
         text: "Några dagar efter besöket, eller när det har gått länge. Sedan sköts resten av sig självt.",
       },
       {
         titel: "Se vilka som kommer tillbaka",
-        text: "Du ser vilka som bokade efter sms:et.",
+        text: "Du ser vilka som bokade efter SMS:et.",
       },
     ],
     /**
@@ -177,18 +177,18 @@ export const texter = {
     vyer: {
       kunder: {
         titel: "Dina kunder",
-        lista: "Listan från ditt bokningssystem",
+        lista: "Listan från Bokadirekt",
         klar: "Klar",
         senast: (manad: string) => `Senast här i ${manad}`,
       },
       nar: {
-        titel: "När ska sms:et gå ut?",
+        titel: "När ska SMS:et gå ut?",
         val: ["Några dagar efter besöket", "När det har gått 3 månader"],
-        sjalv: "Sms:en går ut av sig själva",
+        sjalv: "SMS:en går ut av sig själva",
       },
       bokade: {
         titel: "Bokade igen",
-        text: "De här bokade efter sms:et",
+        text: "De här bokade efter SMS:et",
         bokade: (datum: string) => `Bokade ${datum}`,
       },
     },
@@ -236,18 +236,16 @@ export const texter = {
     ordinarie: "Ordinarie",
     per: (period: string) => `per ${period}`,
     smsIngar: (antal: number, period: string | null) =>
-      period ? `${antal} sms ingår per ${period}` : `${antal} sms ingår`,
-    pafyllning: (pris: string) => `Fler sms: ${pris} styck`,
-    /** Under antalet sms: hur många oanvända som följer med till nästa månad. */
-    sparade: (antal: number, period: string) => `Blir det sms över sparas upp till ${antal} till nästa ${period}.`,
-    smsNotis: "Ett långt sms kan räknas som flera.",
+      period ? `${antal} SMS ingår per ${period}` : `${antal} SMS ingår`,
+    pafyllning: (pris: string) => `Fler SMS: ${pris} styck`,
+    /** Under antalet SMS: hur många oanvända som följer med till nästa månad. */
+    sparade: (antal: number, period: string) => `Blir det SMS över sparas upp till ${antal} till nästa ${period}.`,
     ingarRubrik: "Det här ingår",
     ingar: [
-      "Sms några dagar efter besöket",
-      "Sms när det har gått länge sedan sist",
-      "Egna sms när du har lediga tider",
-      "Se vilka som bokar efter sms:et",
-      "Sms ingår – köp fler när du vill",
+      "SMS några dagar efter besöket",
+      "SMS när det har gått länge sedan sist",
+      "Se vilka som bokar efter SMS:et",
+      "Personlig hjälp att komma igång",
     ],
     cta: "Kom igång",
     /** Knappen när en provperiod finns. */
@@ -280,17 +278,21 @@ export const texter = {
     lista: [
       {
         fraga: "Måste jag byta bokningssystem?",
-        svar: "Nej. Du behåller ditt bokningssystem och bokar precis som i dag.",
+        svar: "Nej. Har du Bokadirekt behåller du det och bokar precis som i dag.",
+      },
+      {
+        fraga: "Fungerar det med mitt bokningssystem?",
+        svar: `I dag fungerar ${p} med Bokadirekt. Har du ett annat bokningssystem? Boka ett möte med oss, så pratar vi om det.`,
       },
       {
         fraga: "Blir inte kunderna störda?",
-        svar: "Du bestämmer när sms:en går ut och hur ofta. De är skrivna med dina ord och kundens namn, som om du hade skrivit dem själv.",
+        svar: "Du bestämmer när SMS:en går ut och hur ofta. De är skrivna med dina ord och kundens namn, som om du hade skrivit dem själv.",
       },
       {
         fraga: "Hur får jag in mina kunder?",
         svar: [
           sajt.uppstartshjalp,
-          "Du tar ut en lista över dina kunder från bokningssystemet, till exempel Bokadirekt, och lägger in den. Listan behöver namn, mobilnummer och när kunden var hos dig senast.",
+          "Du tar ut två listor från Bokadirekt och lägger in dem: en med dina kunder och en med deras bokningar.",
         ]
           .filter(Boolean)
           .join(" "),
@@ -298,7 +300,7 @@ export const texter = {
       sajt.uppstartshjalp
         ? {
             fraga: "Behöver jag kunna något tekniskt?",
-            svar: `Nej. ${sajt.uppstartshjalp} Sedan går sms:en ut av sig själva.`,
+            svar: `Nej. ${sajt.uppstartshjalp} Sedan går SMS:en ut av sig själva.`,
           }
         : {
             fraga: "Behöver jag kunna något tekniskt?",
@@ -309,20 +311,20 @@ export const texter = {
         ? [{ fraga: "Kan jag avsluta när jag vill?", svar: "Ja. Det finns ingen bindningstid." }]
         : []),
       {
-        fraga: "Vad händer om sms:en tar slut?",
-        svar: `${sajt.pris.inkluderadeSms} sms ingår varje ${sajt.pris.period}. Blir det sms över sparas upp till ${sajt.pris.sparadeSms} till nästa ${sajt.pris.period}, och du kan köpa fler när du vill.`,
+        fraga: "Vad händer om mina SMS tar slut?",
+        svar: `${sajt.pris.inkluderadeSms} SMS ingår varje ${sajt.pris.period}. När du har nått din månadsgräns pausas de automatiska utskicken tills nästa månads SMS blir tillgängliga.`,
       },
       {
         /**
          * Ärligt om svar (2026-11-12): det finns ingen inkorg för svar i
          * tjänsten. Ändra svaret om det byggs. Hur man tackar nej till fler
-         * sms är en egen fråga och läggs till när lösningen är bestämd.
+         * SMS är en egen fråga och läggs till när lösningen är bestämd.
          */
-        fraga: "Vad händer om en kund svarar på sms:et?",
-        svar: `I dag kommer svaret inte fram till dig. ${p} har ingen inkorg, så du kan inte läsa eller svara på sms i ${p}. Därför ska sms:et säga hur kunden når dig, till exempel med en länk för att boka eller ditt telefonnummer.`,
+        fraga: "Vad händer om en kund svarar på SMS:et?",
+        svar: `I dag kommer svaret inte fram till dig. ${p} har ingen inkorg, så du kan inte läsa eller svara på SMS i ${p}. Därför ska SMS:et säga hur kunden når dig, till exempel med en länk för att boka eller ditt telefonnummer.`,
       },
       {
-        fraga: "Får jag skicka sms till mina kunder?",
+        fraga: "Får jag skicka SMS till mina kunder?",
         svar: "Utkast: svaret skrivs när frågan är utredd.",
         utkast: true,
       },
@@ -352,7 +354,34 @@ export const texter = {
 
   komIgang: {
     rubrik: "Dina kunder har redan hittat dig. Hjälp dem att hitta tillbaka.",
-    text: "Börja med kundlistan du redan har.",
+    /**
+     * Två vägar in (2026-12-06): den som har Bokadirekt bokar ett
+     * uppstartsmöte, den som har ett annat bokningssystem anmäler intresse
+     * med ett mejl. Ingen av vägarna leder till registrering eller betalning.
+     * Lova ingen rabatt och nämn inget annat system vid namn förrän det är bestämt.
+     */
+    fraga: "Vilket bokningssystem använder du?",
+    text: "Vi hjälper dig hela vägen, från kundlistan till första SMS:et.",
+    bokadirekt: {
+      rubrik: "Jag använder Bokadirekt",
+      text: `${sajt.produktnamn} fungerar med Bokadirekt i dag. Boka ett kostnadsfritt uppstartsmöte, så hjälper vi dig att komma igång.`,
+    },
+    annat: {
+      rubrik: "Jag använder ett annat bokningssystem",
+      text: "Vi vill kunna hjälpa fler. Berätta vilket bokningssystem du har, så undersöker vi vad vi kan göra för din verksamhet och hör av oss.",
+      knapp: "Anmäl intresse",
+      /** Erbjudandet (sajt.pris.intresseerbjudande). Antalet månader skrivs med bokstäver upp till tolv. */
+      erbjudande: (procent: number, manader: string) =>
+        `Anmäl ditt intresse redan i dag och få ${procent} % rabatt under dina första ${manader} månader när vi har stöd för ditt bokningssystem.`,
+      /** Villkoren i liten text: vad rabatten räknas på, från när, och vad priset blir. */
+      erbjudandeVillkor: (ordinarie: string, rabatterat: string, period: string, momstext: string) =>
+        `Rabatten gäller det ordinarie priset, ${ordinarie} per ${period} ${momstext}, och räknas från att ditt abonnemang startar: ${rabatterat} per ${period}.`,
+      /** Under knappen, för den som inte har ett mejlprogram som öppnas. */
+      ellerMejla: "Eller mejla oss på",
+      /** Mejlet som knappen öppnar: ämnet och det förifyllda brevet. */
+      amne: `Intresse för ${sajt.produktnamn} – annat bokningssystem`,
+      brev: `Hej!\n\nJag är intresserad av ${sajt.produktnamn}.\n\nBokningssystem: \nVerksamhet: \nNamn: \nTelefon: \n`,
+    },
     cta: "Kom igång",
   },
 
@@ -406,7 +435,7 @@ export const texter = {
         fore: "Ditt bokningssystem påminner om bokade tider.",
         markerad: `${p} får kunden att boka igen.`,
       },
-      text: `${p} fungerar med det system du redan har. Inget att byta.`,
+      text: `${p} fungerar med Bokadirekt i dag. Inget att byta.`,
       /** Knappen som scrollar ner till scenen med kundlistan och kalendern. */
       seHur: "Se hur det fungerar",
     },
@@ -415,20 +444,19 @@ export const texter = {
     navet: {
       kundlista: "Din kundlista",
       /**
-       * Under bilden. Säger bara det som stämmer i dag (2026-11-18): kundlistan
-       * fungerar med alla system. Inget om att bokningar kommer in av sig
-       * själva via kopplingar – lägg bara till det när det är bekräftat.
+       * Under bilden. Säger bara det som stämmer i dag (2026-12-04): det
+       * fungerar med Bokadirekt. Nämn inget annat system förrän det fungerar.
        */
-      forklaring: `Du tar ut en kundlista ur ditt bokningssystem och lägger in den i ${p}. Det kan alla bokningssystem.`,
-      fotnot: `Exempel på bokningssystem. ${p} har inget samarbete med företagen.`,
+      forklaring: `Du tar ut dina listor ur Bokadirekt och lägger in dem i ${p}.`,
+      fotnot: `${p} är en egen tjänst och har inget samarbete med Bokadirekt.`,
       beskrivning: (system: string) =>
-        `${p} i mitten. Runt omkring snurrar bokningssystem, till exempel ${system}, och en kundlista. Små prickar går från dem in till ${p}.`,
+        `${p} i mitten. Runt omkring snurrar ${system} och en kundlista. Små prickar går från dem in till ${p}.`,
     },
 
     /**
      * Scenen med kundlistan och kalendern (jamforelse/KunderOchKalender.tsx),
      * sedan 2026-11-16 i stället för telefonerna: ägarens sida, inte kundens.
-     * Kunderna i listan bleknar när de inte bokar, vaknar när sms:et går ut,
+     * Kunderna i listan bleknar när de inte bokar, vaknar när SMS:et går ut,
      * och varje kund som bokar igen landar som en tid i kalendern.
      */
     scen: {
@@ -437,9 +465,9 @@ export const texter = {
       rubrik: "Kunderna glider iväg. Kalendern fylls igen.",
       text: "Så här ser det ut för dig. Scrolla, så går tiden.",
       /** De tre delarna av berättelsen, i ordning. Den aktiva markeras. */
-      faser: ["Kunderna glömmer att boka", `${p} skickar sms`, "Lediga tider fylls"],
+      faser: ["Kunderna glömmer att boka", `${p} skickar SMS`, "Lediga tider fylls"],
       /** Samma tre delar, kortare, för mobilen (en rad var). */
-      faserKorta: ["Glömmer boka", "Sms går ut", "Tider fylls"],
+      faserKorta: ["Glömmer boka", "SMS skickas", "Tider fylls"],
       lista: {
         titel: "Dina kunder",
         senast: (manad: string) => `Senast här i ${manad}`,
@@ -455,7 +483,7 @@ export const texter = {
        * Påhittade kunder. `kort` står i kalendern, `senast` i listan. `dag`
        * och `tid` är rutan i kalendern (index i dagar/tider) som kunden
        * bokar – får inte krocka med de redan bokade rutorna i komponenten.
-       * `bokar: false` = kunden får sms:et men bokar inte i exemplet (alla
+       * `bokar: false` = kunden får SMS:et men bokar inte i exemplet (alla
        * bokar inte, och bilden ska inte se ut som ett löfte).
        */
       kunder: [
@@ -465,9 +493,9 @@ export const texter = {
         { initialer: "MN", namn: "Maria Nilsson", kort: "Maria N.", senast: "mars", dag: 4, tid: 2, bokar: true },
         { initialer: "EH", namn: "Emil Holm", kort: "Emil H.", senast: "februari", dag: 3, tid: 0, bokar: false },
       ],
-      exempelText: "Ett exempel. Du väljer själv när sms:en ska gå ut.",
+      exempelText: "Ett exempel. Du väljer själv när SMS:en ska gå ut.",
       beskrivning:
-        "Kundlistan till vänster och din vecka till höger. När tiden går bleknar kunderna som inte bokat. Sedan går ett sms ut till var och en. Några bokar igen: de lyser upp, och en ledig tid i veckan fylls med kundens namn.",
+        "Kundlistan till vänster och din vecka till höger. När tiden går bleknar kunderna som inte bokat. Sedan går ett SMS ut till var och en. Några bokar igen: de lyser upp, och en ledig tid i veckan fylls med kundens namn.",
     },
 
     /**
@@ -486,7 +514,7 @@ export const texter = {
         steg: [
           "Komma ihåg vilka som inte har bokat",
           "Ta fram listan ur bokningssystemet",
-          "Skriva ett sms",
+          "Skriva ett SMS",
           "Skicka det till alla på listan",
           "Göra om allt nästa månad",
           "Gissa vad som fungerade",
@@ -496,13 +524,13 @@ export const texter = {
       med: {
         etikett: `Med ${p}`,
         titel: "Du ställer in det en gång.",
-        duGor: "Välj dagar och skriv ditt sms",
+        duGor: "Välj dagar och skriv ditt SMS",
         sedan: `Sedan sköter ${p} resten:`,
         steg: [
           "Hittar kunderna som inte har bokat",
-          "Skickar sms på dagarna du har valt",
+          "Skickar SMS på dagarna du har valt",
           "Visar vem som bokade, och vilken dag som fungerar bäst",
-          "Fungerar med ditt bokningssystem",
+          "Fungerar med Bokadirekt",
         ],
       },
     },
@@ -517,23 +545,23 @@ export const texter = {
         },
         {
           fraga: "Måste jag byta bokningssystem?",
-          svar: "Nej. Du behåller ditt bokningssystem och bokar precis som i dag.",
+          svar: "Nej. Har du Bokadirekt behåller du det och bokar precis som i dag.",
         },
         {
           fraga: "Fungerar det med mitt bokningssystem?",
-          svar: `Ja. Du tar ut en kundlista ur ditt bokningssystem och lägger in den i ${p}. Det kan alla bokningssystem. Undrar du något om just ditt system? Mejla oss.`,
+          svar: `I dag fungerar ${p} med Bokadirekt. Har du ett annat bokningssystem? Boka ett möte med oss, så pratar vi om det.`,
         },
         {
-          fraga: "Är fler sms alltid bättre?",
-          svar: `Nej. Det viktiga är rätt sms på rätt dag. Olika dagar fungerar olika bra, och i ${p} ser du vilka som fungerar för dina kunder.`,
+          fraga: "Är fler SMS alltid bättre?",
+          svar: `Nej. Det viktiga är rätt SMS på rätt dag. Olika dagar fungerar olika bra, och i ${p} ser du vilka som fungerar för dina kunder.`,
         },
         {
-          fraga: "Kan jag se vilka sms som fungerar bäst?",
-          svar: "Ja. Du ser vilka som bokade efter sms:et, och vilken dag sms:et gick ut.",
+          fraga: "Kan jag se vilka SMS som fungerar bäst?",
+          svar: "Ja. Du ser vilka som bokade efter SMS:et, och vilken dag SMS:et gick ut.",
         },
         {
           fraga: "Vad kostar det?",
-          svar: `${sajt.pris.ordinarie} kr i månaden ${sajt.pris.momstext}, med ${sajt.pris.inkluderadeSms} sms.`,
+          svar: `${sajt.pris.ordinarie} kr i månaden ${sajt.pris.momstext}, med ${sajt.pris.inkluderadeSms} SMS.`,
         },
       ],
     },
@@ -545,11 +573,10 @@ export const texter = {
     rubrik: "Få tillbaka dina kunder.",
     rubrikProdukt: "Tjänsten",
     rubrikKontakt: "Kontakt",
-    rubrikJuridik: "Villkor",
+    rubrikJuridik: "Information",
     integritet: "Integritetspolicy",
-    villkor: "Användarvillkor",
-    orgnr: (nummer: string) => `Org.nr ${nummer}`,
-    /** Före bolagets namn längst ner: "En tjänst från Khyte". */
-    tjanstFran: "En tjänst från",
+    foretagsuppgifter: "Företagsuppgifter",
+    /** Längst ner, före företagets namn: "Respark är en tjänst som tillhandahålls av Khyte Automations." */
+    tillhandahallsAv: (produkt: string) => `${produkt} är en tjänst som tillhandahålls av`,
   },
 };

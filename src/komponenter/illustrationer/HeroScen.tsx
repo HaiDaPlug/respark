@@ -9,7 +9,7 @@
  *           kundkort fram: "Inte bokat på ett tag".
  *   framme  gnistan blixtrar till, en ring sprids, telefonen vibrerar och
  *           notisen fälls ned på låsskärmen med en liten studs. Kundkortet
- *           byter till "Sms skickat" och sedan "Bokat igen", och en liten
+ *           byter till "SMS skickat" och sedan "Bokat igen", och en liten
  *           gnista tänds på kortet.
  *
  * 3D (2026-11-10): telefonen står i en scen med perspektiv. Den lutar lite
@@ -59,7 +59,7 @@ const INTRO_START_MS = 500;
 const INTRO_TEXT_MS = 300;
 const INTRO_KLAR_MS = 800;
 
-/** Hur länge efter notisen kundkortet byter till "Sms skickat" respektive "Bokat igen". */
+/** Hur länge efter notisen kundkortet byter till "SMS skickat" respektive "Bokat igen". */
 const SKICKAT_MS = 250;
 const BOKAT_MS = 1700;
 
@@ -440,7 +440,7 @@ export function HeroScen() {
 
 /**
  * Annas kundkort, som svävar en bit framför telefonen (z) nere till vänster.
- * Statusen byter i takt med berättelsen: inte bokat på ett tag → sms skickat
+ * Statusen byter i takt med berättelsen: inte bokat på ett tag → SMS skickat
  * → bokat igen. När hon har bokat tänds en liten gnista i hörnet – loggans
  * gnista, där kunden kommer tillbaka.
  */

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ankare, texter } from "@/innehall/texter";
 import { sajt } from "@/konfig/sajt";
+import { foretagsuppgifter } from "@/lib/foretag";
 import { kontaktTelefon, telefonHref, visaKontakt } from "@/lib/lankar";
 import { Behallare } from "@/komponenter/ui/Behallare";
 import { Logga } from "@/komponenter/ui/Logga";
@@ -23,7 +24,7 @@ export async function Sidfot() {
   const lankKlass = "inline-block py-1 text-ink-soft transition-colors hover:text-ink";
   const telefon = kontaktTelefon();
   const lankar = texter.meny.lankar.filter((l) => visaKontakt() || l.href !== `/#${ankare.kontakt}`);
-  const { namn: foretag, webbplats, orgnr } = sajt.foretag;
+  const { namn: foretag, webbplats } = foretagsuppgifter();
 
   return (
     <footer className="bg-sand">
@@ -55,8 +56,8 @@ export async function Sidfot() {
                 </Link>
               </li>
               <li>
-                <Link href="/villkor" className={lankKlass}>
-                  {t.villkor}
+                <Link href="/foretagsuppgifter" className={lankKlass}>
+                  {t.foretagsuppgifter}
                 </Link>
               </li>
             </ul>
@@ -87,13 +88,13 @@ export async function Sidfot() {
       </Behallare>
 
       <Behallare className="border-t border-ink/10 py-5 text-[0.84rem] text-ink-soft">
-        {/* Vem som erbjuder tjänsten – öppet, med länk till bolaget och org.nr när det är bekräftat */}
+        {/* Vem som tillhandahåller tjänsten, med länk till företaget. Organisationsnumret står bara på /foretagsuppgifter, inte på varje sida. */}
         <p>
           © {ar} {sajt.produktnamn}
           {foretag && (
             <>
               {" · "}
-              {t.tjanstFran}{" "}
+              {t.tillhandahallsAv(sajt.produktnamn)}{" "}
               {webbplats ? (
                 <a href={webbplats} className="text-ink underline-offset-4 hover:underline">
                   {foretag}
@@ -101,9 +102,9 @@ export async function Sidfot() {
               ) : (
                 foretag
               )}
+              .
             </>
           )}
-          {orgnr && <> · {t.orgnr(orgnr)}</>}
         </p>
       </Behallare>
 

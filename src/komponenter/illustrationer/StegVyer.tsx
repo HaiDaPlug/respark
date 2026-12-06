@@ -16,7 +16,7 @@
  * knapparna som slås på i steg 2 och de gröna bockarna i steg 3.
  *
  * Kunderna är exempel – bilderna är märkta "Exempelvy" – och bilderna visar
- * inga resultatsiffror (antal sms, bokningar eller procent). Stegen 1 och 3
+ * inga resultatsiffror (antal SMS, bokningar eller procent). Stegen 1 och 3
  * speglar varandra: samma kunder, först "Senast här i …", sedan "Bokade …".
  */
 import { m } from "motion/react";
@@ -136,8 +136,8 @@ function SlasPa({ fordrojning }: { fordrojning: number }) {
 }
 
 /**
- * Steg 3: kunderna som bokade igen efter sms:et – samma kunder som i steg 1.
- * Medvetet utan totalsiffror (antal sms, bokningar eller procent): påhittade
+ * Steg 3: kunderna som bokade igen efter SMS:et – samma kunder som i steg 1.
+ * Medvetet utan totalsiffror (antal SMS, bokningar eller procent): påhittade
  * resultat läses som ett löfte, även i en exempelvy.
  */
 export function BokadeVy() {

@@ -24,7 +24,7 @@ import { Videospelare } from "@/komponenter/ui/Videospelare";
  * (när visaPlatshallare är på).
  *
  * Ärlighet (2026-11-12): under siffrorna står hur de räknades (matning), så
- * att ingen tror att varje bokning bevisligen kom från ett sms. Finns bara ett
+ * att ingen tror att varje bokning bevisligen kom från ett SMS. Finns bara ett
  * case står kundens namn i rubriken i stället för "våra kunder". En riktig
  * kundvideo visas i det stora kortet när kc.video är ifylld.
  */
