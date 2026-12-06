@@ -354,7 +354,28 @@ export const texter = {
 
   komIgang: {
     rubrik: "Dina kunder har redan hittat dig. Hjälp dem att hitta tillbaka.",
-    text: "Börja med kundlistan du redan har.",
+    /**
+     * Två vägar in (2026-12-06): den som har Bokadirekt bokar ett
+     * uppstartsmöte, den som har ett annat bokningssystem anmäler intresse
+     * med ett mejl. Ingen av vägarna leder till registrering eller betalning.
+     * Lova ingen rabatt och nämn inget annat system vid namn förrän det är bestämt.
+     */
+    fraga: "Vilket bokningssystem använder du?",
+    text: "Vi hjälper dig hela vägen, från kundlistan till första sms:et.",
+    bokadirekt: {
+      rubrik: "Jag använder Bokadirekt",
+      text: `${sajt.produktnamn} fungerar med Bokadirekt i dag. Boka ett kostnadsfritt uppstartsmöte, så hjälper vi dig att komma igång.`,
+    },
+    annat: {
+      rubrik: "Jag använder ett annat bokningssystem",
+      text: "Vi vill kunna hjälpa fler. Berätta vilket bokningssystem du har, så undersöker vi vad vi kan göra för din verksamhet och hör av oss.",
+      knapp: "Anmäl intresse",
+      /** Under knappen, för den som inte har ett mejlprogram som öppnas. */
+      ellerMejla: "Eller mejla oss på",
+      /** Mejlet som knappen öppnar: ämnet och det förifyllda brevet. */
+      amne: `Intresse för ${sajt.produktnamn} – annat bokningssystem`,
+      brev: `Hej!\n\nJag är intresserad av ${sajt.produktnamn}.\n\nBokningssystem: \nVerksamhet: \nNamn: \nTelefon: \n`,
+    },
     cta: "Kom igång",
   },
 

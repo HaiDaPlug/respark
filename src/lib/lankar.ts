@@ -48,6 +48,24 @@ export function foretagetsEpost(): string[] {
   return sajt.team.flatMap((m) => (m.epost ? [m.epost] : []));
 }
 
+/** Dit en intresseanmälan går: kontaktadressen om den finns, annars teamets adresser. */
+export function intresseAdresser(): string[] {
+  if (sajt.kontaktEpost) return [sajt.kontaktEpost];
+  return sajt.team.flatMap((m) => (m.epost ? [m.epost] : []));
+}
+
+/**
+ * "Anmäl intresse": ett mejl med ämne och förifyllda rader (bokningssystem,
+ * verksamhet, namn, telefon). Ett mejl och inget formulär, så att webbplatsen
+ * inte tar emot eller sparar några uppgifter själv. null om ingen adress finns.
+ */
+export function intresseHref(): string | null {
+  const till = intresseAdresser();
+  if (till.length === 0) return null;
+  const t = texter.komIgang.annat;
+  return `mailto:${till.join(",")}?subject=${encodeURIComponent(t.amne)}&body=${encodeURIComponent(t.brev)}`;
+}
+
 export function visaKontakt() {
   const harUppgifter = sajt.team.some((m) => m.bild || m.telefon || m.epost) || Boolean(sajt.kontaktEpost);
   return harUppgifter || sajt.visaPlatshallare;

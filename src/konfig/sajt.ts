@@ -226,8 +226,9 @@ export const sajt = {
     /**
      * Var en egen knapp "Boka möte" visas BREDVID "Kom igång". Sedan
      * 2026-12-06 öppnar "Kom igång" själv bokningen (KomIgangKnapp), så en
-     * knapp till på samma plats vore samma sak två gånger: av i menyn, i
-     * avslutningen och i mobilens knapprad. Priskortet har bara den här knappen.
+     * knapp till på samma plats vore samma sak två gånger: av i menyn och i
+     * mobilens knapprad. Priskortet har bara den här knappen, och avslutningen
+     * visar den alltid i kortet för Bokadirekt (avslutning används inte längre).
      */
     platser: {
       meny: false,
