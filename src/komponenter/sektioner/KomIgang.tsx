@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ankare, texter } from "@/innehall/texter";
 import { sajt } from "@/konfig/sajt";
 import { intresseAdresser, intresseHref, kontaktTelefon, telefonHref } from "@/lib/lankar";
+import { antalMedBokstaver, kronor, rabatteratPris } from "@/lib/pris";
 import { BokaMoteKnapp } from "@/komponenter/Bokning";
 import { Behallare } from "@/komponenter/ui/Behallare";
 import { Gnista3D } from "@/komponenter/ui/Gnista3D";
@@ -31,6 +32,7 @@ export function KomIgang() {
   const telefon = kontaktTelefon();
   const intresse = intresseHref();
   const adresser = intresseAdresser();
+  const erbjudande = sajt.pris.visning === "bekraftad" ? sajt.pris.intresseerbjudande : null;
   return (
     <section
       id={ankare.komIgang}
@@ -61,6 +63,21 @@ export function KomIgang() {
             </Vag>
             {intresse && (
               <Vag rubrik={t.annat.rubrik} text={t.annat.text}>
+                {erbjudande && (
+                  <div className="mb-6 border-l-2 border-accent-light pl-4">
+                    <p className="font-semibold text-bg">
+                      {t.annat.erbjudande(erbjudande.rabattProcent, antalMedBokstaver(erbjudande.manader))}
+                    </p>
+                    <p className="mt-2 text-[0.88rem] text-bg/65">
+                      {t.annat.erbjudandeVillkor(
+                        kronor(sajt.pris.ordinarie),
+                        kronor(rabatteratPris(sajt.pris.ordinarie, erbjudande.rabattProcent)),
+                        sajt.pris.period,
+                        sajt.pris.momstext,
+                      )}
+                    </p>
+                  </div>
+                )}
                 <KnappLank href={intresse} variant="kontur" storlek="lg" pil className="max-sm:w-full">
                   {t.annat.knapp}
                 </KnappLank>

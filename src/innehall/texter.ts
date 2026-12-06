@@ -370,6 +370,12 @@ export const texter = {
       rubrik: "Jag använder ett annat bokningssystem",
       text: "Vi vill kunna hjälpa fler. Berätta vilket bokningssystem du har, så undersöker vi vad vi kan göra för din verksamhet och hör av oss.",
       knapp: "Anmäl intresse",
+      /** Erbjudandet (sajt.pris.intresseerbjudande). Antalet månader skrivs med bokstäver upp till tolv. */
+      erbjudande: (procent: number, manader: string) =>
+        `Anmäl ditt intresse redan i dag och få ${procent} % rabatt under dina första ${manader} månader när vi har stöd för ditt bokningssystem.`,
+      /** Villkoren i liten text: vad rabatten räknas på, från när, och vad priset blir. */
+      erbjudandeVillkor: (ordinarie: string, rabatterat: string, period: string, momstext: string) =>
+        `Rabatten gäller det ordinarie priset, ${ordinarie} per ${period} ${momstext}, och räknas från att ditt abonnemang startar: ${rabatterat} per ${period}.`,
       /** Under knappen, för den som inte har ett mejlprogram som öppnas. */
       ellerMejla: "Eller mejla oss på",
       /** Mejlet som knappen öppnar: ämnet och det förifyllda brevet. */

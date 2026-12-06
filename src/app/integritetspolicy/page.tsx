@@ -7,42 +7,53 @@ export const metadata: Metadata = {
   title: `Integritetspolicy – ${sajt.produktnamn}`,
 };
 
+/** Hur länge uppgifter om den som hört av sig utan att bli kund sparas, räknat från den senaste kontakten. */
+const MANADER_UTAN_KONTAKT = 12;
+
 /**
  * Gäller WEBBPLATSEN, inte tjänsten: avtalet och personuppgiftsbiträdesavtalet
  * för tjänsten lämnas vid uppstarten (beslut 2026-12-06).
  *
- * Här står bara det som webbplatsen faktiskt gör, läst ur koden och
+ * Det som står här är det webbplatsen faktiskt gör (läst ur koden och
  * kontrollerat i webbläsaren 2026-12-06: inga egna kakor, ingen
  * besöksstatistik, inga formulär; typsnitten ligger på den egna servern;
- * Calendly laddas först när besökaren öppnar bokningen. Ändras något av det
- * (statistik, formulär, video) ska sidan ändras samtidigt.
+ * Calendly laddas först när besökaren öppnar bokningen) och det ägaren har
+ * beslutat 2026-12-06: berättigat intresse som rättslig grund och 12 månaders
+ * lagring efter den senaste kontakten. Avvägningen bakom den rättsliga
+ * grunden, och källorna för det som sägs om leverantörerna, står i
+ * docs/intresseavvagning-webbplatsen.md.
  *
- * SAKNAS, och ska inte hittas på här: rättslig grund för varje behandling,
- * hur länge uppgifterna sparas, och på vilken grund uppgifter förs över till
- * USA (Calendly, Vercel). Det är ägarens och juristens text.
+ * Ändras något av det (statistik, formulär, video, en ny leverantör) ska
+ * sidan och avvägningen ändras samtidigt. Lova inget här som inte görs.
  */
 export default function Integritetspolicy() {
   const f = foretagsuppgifter();
-  const epost = f.epost;
-  const kontakt = epost.map((adress, i) => (
+  const kontakt = f.epost.map((adress, i) => (
     <span key={adress}>
       {i > 0 && " eller "}
       <a href={`mailto:${adress}`}>{adress}</a>
     </span>
   ));
+  const harKontakt = f.epost.length > 0;
 
   return (
     <Juridiksida
       titel="Integritetspolicy"
-      ingress={`Så hanteras personuppgifter på webbplatsen ${sajt.doman.replace(/^https?:\/\/(www\.)?/, "")}.`}
+      ingress={`Så hanteras personuppgifter på webbplatsen ${sajt.doman.replace(/^https?:\/\/(www\.)?/, "")}, när du bokar ett möte med oss och när du hör av dig.`}
       avsnitt={[
         {
           rubrik: "Vem som ansvarar",
           innehall: (
-            <p>
-              {sajt.produktnamn} är en tjänst som tillhandahålls av {f.namn ?? sajt.produktnamn}, som ansvarar för
-              personuppgifterna som beskrivs här.{epost.length > 0 && <> Du når oss på {kontakt}.</>}
-            </p>
+            <>
+              <p>
+                {sajt.produktnamn} är en tjänst som tillhandahålls av {f.namn ?? sajt.produktnamn}
+                {f.form && <>, en {f.form}</>}. {f.namn ?? sajt.produktnamn} är personuppgiftsansvarig för
+                uppgifterna som beskrivs här.{harKontakt && <> Du når oss på {kontakt}.</>}
+              </p>
+              <p>
+                Fullständiga uppgifter om företaget står under <a href="/foretagsuppgifter">Företagsuppgifter</a>.
+              </p>
+            </>
           ),
         },
         {
@@ -51,8 +62,12 @@ export default function Integritetspolicy() {
             <>
               <p>Webbplatsen sätter inga egna kakor och mäter inte besöken. Den har inga formulär.</p>
               <p>
-                Webbplatsen drivs hos Vercel. För att kunna visa sidan tar Vercel emot tekniska uppgifter från din
-                webbläsare, till exempel din IP-adress.
+                Webbplatsen drivs hos Vercel. För att kunna visa sidan och hålla den säker tar Vercel emot
+                tekniska uppgifter från din webbläsare, till exempel din IP-adress.
+              </p>
+              <p>
+                <strong>Rättslig grund:</strong> vårt berättigade intresse av att kunna visa webbplatsen och
+                hålla den säker.
               </p>
             </>
           ),
@@ -63,18 +78,66 @@ export default function Integritetspolicy() {
             <>
               <p>
                 Bokningen görs i Calendly, som visas på sidan först när du öppnar bokningen. Där lämnar du ditt
-                namn, din e-postadress och det du själv skriver. Vi använder uppgifterna för att hålla mötet och
-                för att höra av oss om det.
+                namn, din e-postadress och det du själv skriver. Vi använder uppgifterna för att boka, hålla och
+                följa upp mötet. Bokningen hamnar också i vår kalender och bekräftas med e-post.
               </p>
+              <p>Calendly kan sätta egna kakor när kalendern visas.</p>
               <p>
-                Calendly är ett amerikanskt företag och kan sätta egna kakor när kalendern visas.
+                <strong>Rättslig grund:</strong> vårt berättigade intresse av att kunna hålla det möte du har
+                bett om och besvara din förfrågan. Är det du själv som ska ingå avtalet, till exempel som
+                enskild näringsidkare, är grunden i stället att vi gör det du har bett om innan ett avtal ingås.
               </p>
             </>
           ),
         },
         {
-          rubrik: "När du mejlar oss",
-          innehall: <p>Då får vi din e-postadress och det du skriver, och använder det för att svara dig.</p>,
+          rubrik: "När du mejlar oss eller anmäler intresse",
+          innehall: (
+            <>
+              <p>
+                Då får vi din e-postadress och det du skriver, till exempel ditt namn, din verksamhet, ditt
+                telefonnummer och vilket bokningssystem du använder. Vi använder uppgifterna för att svara dig
+                och, om du har anmält intresse, för att höra av oss när vi kan hjälpa din verksamhet.
+              </p>
+              <p>
+                <strong>Rättslig grund:</strong> vårt berättigade intresse av att besvara förfrågningar från
+                verksamheter som är intresserade av tjänsten.
+              </p>
+            </>
+          ),
+        },
+        {
+          rubrik: "Vilka som tar emot uppgifterna",
+          innehall: (
+            <>
+              <p>
+                Vi säljer inte uppgifter och lämnar dem inte vidare för andras marknadsföring. De hanteras av
+                leverantörer som vi använder för att driva webbplatsen och sköta kontakten med dig:
+              </p>
+              <ul className="list-disc space-y-1 pl-5">
+                <li>Vercel, som driver webbplatsen.</li>
+                <li>Calendly, som sköter bokningen av möten.</li>
+                <li>Google, som tillhandahåller vår e-post.</li>
+              </ul>
+              {/* ÖVERFÖRING */}
+            </>
+          ),
+        },
+        {
+          rubrik: "Hur länge uppgifterna sparas",
+          innehall: (
+            <>
+              <p>
+                Har du hört av dig eller bokat ett möte utan att bli kund raderar vi dina uppgifter senast{" "}
+                {MANADER_UTAN_KONTAKT} månader efter vår senaste kontakt. Du kan när som helst be oss radera dem
+                tidigare.
+              </p>
+              <p>
+                Blir du kund gäller avtalet för tjänsten. Uppgifter som vi enligt lag måste spara längre, till
+                exempel i bokföringen, sparar vi så länge lagen kräver.
+              </p>
+            </>
+          ),
         },
         {
           rubrik: `Uppgifter i tjänsten ${sajt.produktnamn}`,
@@ -88,11 +151,23 @@ export default function Integritetspolicy() {
         {
           rubrik: "Dina rättigheter",
           innehall: (
-            <p>
-              Du har rätt att få veta vilka uppgifter vi har om dig, att få dem rättade eller raderade, och att
-              invända mot eller begränsa hur de används.{epost.length > 0 && <> Hör av dig till {kontakt}.</>} Du
-              kan också klaga hos Integritetsskyddsmyndigheten, <a href="https://www.imy.se">imy.se</a>.
-            </p>
+            <>
+              <p>
+                Du har rätt att få veta vilka uppgifter vi har om dig och att få en kopia av dem, att få
+                felaktiga uppgifter rättade, att få uppgifter raderade och att begära att vi begränsar hur de
+                används. Du har också rätt att invända mot behandling som grundar sig på vårt berättigade
+                intresse.{harKontakt && <> Hör av dig till {kontakt}.</>}
+              </p>
+              <p>
+                Du behöver inte lämna några uppgifter för att besöka webbplatsen. För att boka ett möte behövs
+                ditt namn och din e-postadress. Vi fattar inga automatiska beslut om dig och gör ingen
+                profilering.
+              </p>
+              <p>
+                Är du inte nöjd med hur vi hanterar dina uppgifter kan du klaga hos Integritetsskyddsmyndigheten,{" "}
+                <a href="https://www.imy.se">imy.se</a>.
+              </p>
+            </>
           ),
         },
       ]}

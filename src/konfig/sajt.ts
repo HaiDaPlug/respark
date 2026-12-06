@@ -111,8 +111,8 @@ export const sajt = {
   /** Sajtens adress utan avslutande snedstreck. Används i metadata, sitemap och OG-bild. */
   doman: "https://www.respark.se",
 
-  /** Får sökmotorer indexera sidan? Sätt true först vid lansering. */
-  indexera: false,
+  /** Får sökmotorer indexera sidan? På sedan lanseringen 2026-12-06. */
+  indexera: true,
 
   /**
    * Visar tydligt markerade platshållare för material som saknas (kundcitat,
@@ -284,6 +284,13 @@ export const sajt = {
     pafyllningPerSms: null as number | null,
     /** Ingen bindningstid – kunden kan avsluta när den vill. Bekräftat 2026-10-23. */
     ingenBindningstid: true,
+    /**
+     * Erbjudandet till den som anmäler intresse med ett annat bokningssystem
+     * än Bokadirekt (beslut 2026-12-06): rabatt på det ordinarie priset under
+     * de första månaderna, räknat från att abonnemanget startar, när systemet
+     * har fått stöd. Gäller inte extra SMS. null = erbjudandet visas inte.
+     */
+    intresseerbjudande: { rabattProcent: 25, manader: 6 } as { rabattProcent: number; manader: number } | null,
     /** Gratis provperiod i dagar. null = inte bestämd (en platshållare visar var den ska stå). */
     provperiodDagar: null as number | null,
   },
