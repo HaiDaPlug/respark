@@ -6,11 +6,11 @@
  * ger djupet. Ett steg, en sak att visa, nästan utan text:
  *
  *   0  Lägg in dina kunder           kundlistan svävar in i fönstret från vänster
- *   1  Välj när sms:en ska gå ut     två sms-bubblor svävar ut åt höger
+ *   1  Välj när SMS:en ska gå ut     två SMS-bubblor svävar ut åt höger
  *   2  Se vilka som kommer tillbaka  en kalender med grön bock, och loggans gnista
  *
  * Inget av det har text – kundernas namn står redan i bilderna (sedan
- * 2026-11-11), så här visas bara det som rör sig: listan in, sms:en ut och
+ * 2026-11-11), så här visas bara det som rör sig: listan in, SMS:en ut och
  * bokningarna tillbaka. Raderna i listan och bubblorna är som ett skelett.
  *
  * Sakerna kommer in när scenen syns (synlig, från Stegscen – inte var och en
@@ -100,7 +100,7 @@ function Sak({ plats, synlig, svava, children }: { plats: Plats; synlig: boolean
 const LISTA: Plats = { sida: "left", ut: 20, top: "26%", z: 110, fordrojning: 0.1, svav: 5.6, fran: { x: -60 } };
 
 /**
- * Steg 2: sms-bubblorna som svävar ut till höger, nedanför av/på-knapparna
+ * Steg 2: SMS-bubblorna som svävar ut till höger, nedanför av/på-knapparna
  * (där raden längst ner har tom plats). Raderna är textens längd.
  */
 const BUBBLOR: Array<Plats & { bredd: string; rader: number[] }> = [

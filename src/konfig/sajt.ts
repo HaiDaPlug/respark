@@ -72,7 +72,7 @@ export type Kundcase = {
   resultat: Kundresultat[];
   /**
    * Hur siffrorna räknades, i en eller två korta meningar under siffrorna.
-   * Säg vad som räknades – och att det inte bevisar att sms:et orsakade
+   * Säg vad som räknades – och att det inte bevisar att SMS:et orsakade
    * bokningen.
    */
   matning?: string;
@@ -149,6 +149,12 @@ export const sajt = {
    *
    * null = raden visas inte. Fyll bara i det som är bekräftat – hitta inte på
    * adress, organisationsnummer eller momsnummer.
+   *
+   * Adressen, organisationsnumret och momsnumret skrivs INTE här: för en
+   * enskild firma är de ägarens personliga uppgifter och ska inte ligga i
+   * koden. De sätts som miljövariabler i Vercel och läses i lib/foretag.ts:
+   * FORETAG_ADRESS (rader åtskilda med |), FORETAG_ORGNR, FORETAG_MOMSNR,
+   * FORETAG_EPOST. Fälten nedan används bara om variabeln saknas.
    */
   foretag: {
     namn: "Khyte Automations" as string | null,
@@ -259,7 +265,7 @@ export const sajt = {
     betalning: null as string | null,
   },
 
-  /** Priset sedan 2026-10-24: 695 kr per månad exkl. moms, 100 sms, upp till 25 sparas till nästa månad. */
+  /** Priset sedan 2026-10-24: 695 kr per månad exkl. moms, 100 SMS, upp till 25 sparas till nästa månad. */
   pris: {
     visning: "bekraftad" as Prisvisning,
     /** Ordinarie pris i kronor. 0 = inte beslutat (syns bara när visning inte är "dold"). */
@@ -268,9 +274,9 @@ export const sajt = {
     period: "månad",
     /** Visas efter priset. */
     momstext: "exkl. moms",
-    /** Antal sms som ingår per period. 0 = inte beslutat. */
+    /** Antal SMS som ingår per period. 0 = inte beslutat. */
     inkluderadeSms: 100,
-    /** Hur många oanvända sms som högst följer med till nästa period. 0 = inga. */
+    /** Hur många oanvända SMS som högst följer med till nästa period. 0 = inga. */
     sparadeSms: 0,
     /** true = "N SMS ingår per månad", false = "N SMS ingår". */
     smsPerPeriod: true,
@@ -303,7 +309,7 @@ export const sajt = {
       kund: "Osteopaticentrum",
       verksamhet: "Osteopati i Borås",
       problem: "Patienterna mådde bättre och tänkte boka igen. Men alla bokade inte en ny tid.",
-      losning: "Ett sms med Mattias egna ord några dagar efter besöket, med en länk för att boka.",
+      losning: "Ett SMS med Mattias egna ord några dagar efter besöket, med en länk för att boka.",
       logotyp: { src: "/kundcase/osteopaticentrum-logga.png", alt: "Osteopaticentrum", bredd: 696, hojd: 283 },
       citat: {
         text: "Det handlar inte bara om att fylla kalendern, utan också om att skapa kontinuitet, bygga förtroende och hjälpa kunden att prioritera sitt välmående.",
@@ -314,17 +320,17 @@ export const sajt = {
       resultat: [
         {
           varde: "36",
-          etikett: "bokningar från patienter som hade fått ett sms",
+          etikett: "bokningar från patienter som hade fått ett SMS",
           period: "Mätt under 30 dagar.",
         },
         {
           varde: "358",
-          etikett: "patienter fick ett sms under samma 30 dagar",
+          etikett: "patienter fick ett SMS under samma 30 dagar",
           period: "Mätt under 30 dagar.",
         },
       ],
       matning:
-        "Så räknade vi: en bokning räknas om patienten hade fått ett sms och bokade inom 30 dagar efter det. Några hade kanske bokat ändå.",
+        "Så räknade vi: en bokning räknas om patienten hade fått ett SMS och bokade inom 30 dagar efter det. Några hade kanske bokat ändå.",
       /** Mattias video läggs här när den finns och han har godkänt den. */
       video: null,
     },

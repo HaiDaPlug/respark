@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { sajt } from "@/konfig/sajt";
-import { foretagetsEpost } from "@/lib/lankar";
+import { foretagsuppgifter } from "@/lib/foretag";
 import { Juridiksida } from "@/komponenter/sektioner/Juridiksida";
 
 export const metadata: Metadata = {
@@ -8,18 +8,18 @@ export const metadata: Metadata = {
 };
 
 /**
- * Vem som står bakom tjänsten. Allt kommer från sajt.foretag, och en uppgift
- * som inte är ifylld där visas inte: hitta aldrig på adress eller nummer här.
+ * Vem som står bakom tjänsten. Allt kommer från lib/foretag.ts (sajt.foretag
+ * och miljövariablerna), och en uppgift som inte är ifylld visas inte: hitta
+ * aldrig på adress eller nummer här.
  * Respark är en produkt, inget eget bolag (beslut 2026-12-06).
  */
 export default function Foretagsuppgifter() {
-  const f = sajt.foretag;
-  const epost = foretagetsEpost();
+  const f = foretagsuppgifter();
+  const epost = f.epost;
   const rader: { etikett: string; varde: React.ReactNode }[] = [
     { etikett: "Tjänst", varde: sajt.produktnamn },
-    ...(f.namn ? [{ etikett: "Tillhandahålls av", varde: f.form ? `${f.namn}, ${f.form}` : f.namn }] : []),
-    ...(f.orgnr ? [{ etikett: "Organisationsnummer", varde: f.orgnr }] : []),
-    ...(f.momsnr ? [{ etikett: "Momsregistreringsnummer", varde: f.momsnr }] : []),
+    ...(f.namn ? [{ etikett: "Tjänsteleverantör", varde: f.namn }] : []),
+    ...(f.form ? [{ etikett: "Företagsform", varde: f.form.charAt(0).toUpperCase() + f.form.slice(1) }] : []),
     ...(f.adress
       ? [
           {
@@ -32,10 +32,12 @@ export default function Foretagsuppgifter() {
           },
         ]
       : []),
+    ...(f.orgnr ? [{ etikett: "Organisationsnummer", varde: f.orgnr }] : []),
+    ...(f.momsnr ? [{ etikett: "Momsregistreringsnummer", varde: f.momsnr }] : []),
     ...(epost.length
       ? [
           {
-            etikett: "E-post",
+            etikett: "Kontakt",
             varde: epost.map((adress) => (
               <a key={adress} href={`mailto:${adress}`} className="block">
                 {adress}

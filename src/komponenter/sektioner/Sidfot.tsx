@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ankare, texter } from "@/innehall/texter";
 import { sajt } from "@/konfig/sajt";
+import { foretagsuppgifter } from "@/lib/foretag";
 import { kontaktTelefon, telefonHref, visaKontakt } from "@/lib/lankar";
 import { Behallare } from "@/komponenter/ui/Behallare";
 import { Logga } from "@/komponenter/ui/Logga";
@@ -23,7 +24,7 @@ export async function Sidfot() {
   const lankKlass = "inline-block py-1 text-ink-soft transition-colors hover:text-ink";
   const telefon = kontaktTelefon();
   const lankar = texter.meny.lankar.filter((l) => visaKontakt() || l.href !== `/#${ankare.kontakt}`);
-  const { namn: foretag, webbplats, orgnr } = sajt.foretag;
+  const { namn: foretag, webbplats, orgnr } = foretagsuppgifter();
 
   return (
     <footer className="bg-sand">

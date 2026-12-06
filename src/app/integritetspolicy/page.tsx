@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { sajt } from "@/konfig/sajt";
-import { foretagetsEpost } from "@/lib/lankar";
+import { foretagsuppgifter } from "@/lib/foretag";
 import { Juridiksida } from "@/komponenter/sektioner/Juridiksida";
 
 export const metadata: Metadata = {
@@ -22,8 +22,8 @@ export const metadata: Metadata = {
  * USA (Calendly, Vercel). Det är ägarens och juristens text.
  */
 export default function Integritetspolicy() {
-  const f = sajt.foretag;
-  const epost = foretagetsEpost();
+  const f = foretagsuppgifter();
+  const epost = f.epost;
   const kontakt = epost.map((adress, i) => (
     <span key={adress}>
       {i > 0 && " eller "}
