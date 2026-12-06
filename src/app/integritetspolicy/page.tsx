@@ -1,54 +1,99 @@
 import type { Metadata } from "next";
 import { sajt } from "@/konfig/sajt";
+import { foretagetsEpost } from "@/lib/lankar";
 import { Juridiksida } from "@/komponenter/sektioner/Juridiksida";
 
 export const metadata: Metadata = {
-  title: `Integritetspolicy (utkast) – ${sajt.produktnamn}`,
-  robots: { index: false, follow: false },
+  title: `Integritetspolicy – ${sajt.produktnamn}`,
 };
 
 /**
- * UTKAST. Strukturen följer det en integritetspolicy behöver täcka. Två
- * flöden ska beskrivas: verksamheter som skapar ett konto i tjänsten, och de
- * kunduppgifter som verksamheter importerar (där vi troligen är
- * personuppgiftsbiträde och behöver ett biträdesavtal). Landningssidan
- * samlar inte in några egna uppgifter sedan intresseanmälan togs bort, men
- * bokningen av uppstartsmöten går via Calendly (2026-11-11) och ska beskrivas.
+ * Gäller WEBBPLATSEN, inte tjänsten: avtalet och personuppgiftsbiträdesavtalet
+ * för tjänsten lämnas vid uppstarten (beslut 2026-12-06).
+ *
+ * Här står bara det som webbplatsen faktiskt gör, läst ur koden och
+ * kontrollerat i webbläsaren 2026-12-06: inga egna kakor, ingen
+ * besöksstatistik, inga formulär; typsnitten ligger på den egna servern;
+ * Calendly laddas först när besökaren öppnar bokningen. Ändras något av det
+ * (statistik, formulär, video) ska sidan ändras samtidigt.
+ *
+ * SAKNAS, och ska inte hittas på här: rättslig grund för varje behandling,
+ * hur länge uppgifterna sparas, och på vilken grund uppgifter förs över till
+ * USA (Calendly, Vercel). Det är ägarens och juristens text.
  */
 export default function Integritetspolicy() {
+  const f = sajt.foretag;
+  const epost = foretagetsEpost();
+  const kontakt = epost.map((adress, i) => (
+    <span key={adress}>
+      {i > 0 && " eller "}
+      <a href={`mailto:${adress}`}>{adress}</a>
+    </span>
+  ));
+
   return (
     <Juridiksida
       titel="Integritetspolicy"
-      ingress={`Så hanterar ${sajt.produktnamn} personuppgifter.`}
+      ingress={`Så hanteras personuppgifter på webbplatsen ${sajt.doman.replace(/^https?:\/\/(www\.)?/, "")}.`}
       avsnitt={[
         {
-          rubrik: "Personuppgiftsansvarig",
-          innehall: "[FÖRETAGSNAMN], organisationsnummer [ORG.NR], [ADRESS]. Kontakt: [E-POST].",
+          rubrik: "Vem som ansvarar",
+          innehall: (
+            <p>
+              {sajt.produktnamn} är en tjänst som tillhandahålls av {f.namn ?? sajt.produktnamn}, som ansvarar för
+              personuppgifterna som beskrivs här.{epost.length > 0 && <> Du når oss på {kontakt}.</>}
+            </p>
+          ),
         },
         {
-          rubrik: "Uppgifter när du skapar ett konto",
-          innehall:
-            "[Vilka uppgifter som samlas in vid registrering och betalning (namn, e-post, verksamhet, betaluppgifter via t.ex. Stripe), varför, rättslig grund och hur länge de sparas.]",
+          rubrik: "När du besöker webbplatsen",
+          innehall: (
+            <>
+              <p>Webbplatsen sätter inga egna kakor och mäter inte besöken. Den har inga formulär.</p>
+              <p>
+                Webbplatsen drivs hos Vercel. För att kunna visa sidan tar Vercel emot tekniska uppgifter från din
+                webbläsare, till exempel din IP-adress.
+              </p>
+            </>
+          ),
         },
         {
-          rubrik: "Kunduppgifter som importeras i tjänsten",
-          innehall:
-            "[Ansvarsfördelning mellan verksamheten (personuppgiftsansvarig) och oss (personuppgiftsbiträde), biträdesavtal, vilka uppgifter som behandlas, lagring, säkerhet och radering. Inga hälsouppgifter eller behandlingsuppgifter ska behövas.]",
+          rubrik: "När du bokar ett uppstartsmöte",
+          innehall: (
+            <>
+              <p>
+                Bokningen görs i Calendly, som visas på sidan först när du öppnar bokningen. Där lämnar du ditt
+                namn, din e-postadress och det du själv skriver. Vi använder uppgifterna för att hålla mötet och
+                för att höra av oss om det.
+              </p>
+              <p>
+                Calendly är ett amerikanskt företag och kan sätta egna kakor när kalendern visas.
+              </p>
+            </>
+          ),
         },
         {
-          rubrik: "SMS-utskick och avregistrering",
-          innehall:
-            "[Hur mottagare som inte vill ha fler meddelanden kan avregistrera sig, och hur reglerna för elektronisk marknadsföring följs.]",
+          rubrik: "När du mejlar oss",
+          innehall: <p>Då får vi din e-postadress och det du skriver, och använder det för att svara dig.</p>,
         },
         {
-          rubrik: "Underleverantörer",
-          innehall:
-            "[T.ex. SMS-leverantör, drift och databas – vilka de är och var uppgifterna lagras. Bokning av uppstartsmöten: Calendly (namn, e-post och det du skriver när du bokar; Calendly laddas först när du öppnar bokningen och kan sätta egna kakor).]",
+          rubrik: `Uppgifter i tjänsten ${sajt.produktnamn}`,
+          innehall: (
+            <p>
+              Den här sidan gäller webbplatsen. Verksamheter som använder {sajt.produktnamn} får avtalet för
+              tjänsten och ett personuppgiftsbiträdesavtal av oss i samband med uppstarten.
+            </p>
+          ),
         },
         {
           rubrik: "Dina rättigheter",
-          innehall:
-            "[Rätt till tillgång, rättelse, radering, begränsning och invändning, samt rätten att klaga hos Integritetsskyddsmyndigheten (IMY).]",
+          innehall: (
+            <p>
+              Du har rätt att få veta vilka uppgifter vi har om dig, att få dem rättade eller raderade, och att
+              invända mot eller begränsa hur de används.{epost.length > 0 && <> Hör av dig till {kontakt}.</>} Du
+              kan också klaga hos Integritetsskyddsmyndigheten, <a href="https://www.imy.se">imy.se</a>.
+            </p>
+          ),
         },
       ]}
     />

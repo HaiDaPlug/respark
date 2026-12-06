@@ -38,6 +38,16 @@ export function telefonHref(nummer: string) {
  * telefon eller mejl, eller när platshållare är på. Annars döljs den, och
  * länkarna dit ("Kontakt") döljs också.
  */
+/**
+ * Adresserna för frågor om företaget och om personuppgifter: företagets egen
+ * om den finns (sajt.foretag.epost), annars de som redan står vid teamet.
+ */
+export function foretagetsEpost(): string[] {
+  if (sajt.foretag.epost) return [sajt.foretag.epost];
+  if (sajt.kontaktEpost) return [sajt.kontaktEpost];
+  return sajt.team.flatMap((m) => (m.epost ? [m.epost] : []));
+}
+
 export function visaKontakt() {
   const harUppgifter = sajt.team.some((m) => m.bild || m.telefon || m.epost) || Boolean(sajt.kontaktEpost);
   return harUppgifter || sajt.visaPlatshallare;

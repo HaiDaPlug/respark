@@ -142,15 +142,27 @@ export const sajt = {
   ] as Teammedlem[],
 
   /**
-   * Bolaget som erbjuder tjänsten, längst ner i sidfoten ("En tjänst från …").
-   * null = visas inte. Fyll bara i org.nr och adress när de är bekräftade.
-   * Namnet är avstängt sedan 2026-11-12 (sätt "Khyte" för att visa det igen).
+   * Den som tillhandahåller tjänsten: i sidfoten ("Respark är en tjänst som
+   * tillhandahålls av …") och på sidan /foretagsuppgifter. Respark är en
+   * produkt, inget eget bolag: Khyte Automations är en enskild
+   * näringsverksamhet (beslut 2026-12-06). Skriv aldrig "AB".
+   *
+   * null = raden visas inte. Fyll bara i det som är bekräftat – hitta inte på
+   * adress, organisationsnummer eller momsnummer.
    */
   foretag: {
-    namn: null as string | null,
+    namn: "Khyte Automations" as string | null,
+    /** Företagsformen, efter namnet på /foretagsuppgifter. */
+    form: "enskild näringsverksamhet" as string | null,
     /** Bolagets webbplats. Namnet blir en länk dit. */
     webbplats: "https://khyte.se" as string | null,
+    /** För en enskild firma är organisationsnumret ägarens personnummer: ägarens beslut om det ska stå här. */
     orgnr: null as string | null,
+    momsnr: null as string | null,
+    /** Postadress, en rad per element. */
+    adress: null as string[] | null,
+    /** Adressen för frågor om företaget och om personuppgifter. null = teamets adresser visas. */
+    epost: null as string | null,
   },
 
   /**
@@ -207,21 +219,22 @@ export const sajt = {
   uppstartsmote: {
     url: "https://calendly.com/hai-khyte/30min?primary_color=ff9d5a" as string | null,
     /**
-     * Mötets längd i minuter, som det står i Calendly. 15 sedan 2026-12-01:
-     * mötet i Calendly måste också vara 15 minuter (byt url om det får en ny länk).
+     * Mötets längd i minuter, som det står i Calendly: 30 (länken är
+     * Calendlys 30-minutersmöte). Ändra bara tillsammans med mötet i Calendly.
      */
-    minuter: 15,
+    minuter: 30,
     /**
-     * Var knappen "Boka möte" visas. Sedan 2026-12-04 även i priskortet, i
-     * avslutningen och i mobilens knapprad: mötet är vägen in, och "Kom igång"
-     * leder till priskortet där knappen står.
+     * Var en egen knapp "Boka möte" visas BREDVID "Kom igång". Sedan
+     * 2026-12-06 öppnar "Kom igång" själv bokningen (KomIgangKnapp), så en
+     * knapp till på samma plats vore samma sak två gånger: av i menyn, i
+     * avslutningen och i mobilens knapprad. Priskortet har bara den här knappen.
      */
     platser: {
-      meny: true,
+      meny: false,
       priskort: true,
-      avslutning: true,
+      avslutning: false,
       team: false,
-      mobilKnappar: true,
+      mobilKnappar: false,
     },
   },
 
@@ -257,7 +270,7 @@ export const sajt = {
     /** Antal sms som ingår per period. 0 = inte beslutat. */
     inkluderadeSms: 100,
     /** Hur många oanvända sms som högst följer med till nästa period. 0 = inga. */
-    sparadeSms: 25,
+    sparadeSms: 0,
     /** true = "N SMS ingår per månad", false = "N SMS ingår". */
     smsPerPeriod: true,
     /** Pris per extra SMS-del i kronor. null = visas inte. Kostnaden är inte verifierad. */

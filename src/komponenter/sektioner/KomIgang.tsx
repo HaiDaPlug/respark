@@ -1,11 +1,10 @@
 import { Check } from "lucide-react";
 import { ankare, texter } from "@/innehall/texter";
 import { sajt } from "@/konfig/sajt";
-import { komIgangEtikett, komIgangHref, kontaktTelefon, telefonHref } from "@/lib/lankar";
-import { BokaMoteKnapp } from "@/komponenter/Bokning";
+import { kontaktTelefon, telefonHref } from "@/lib/lankar";
+import { BokaMoteKnapp, KomIgangKnapp } from "@/komponenter/Bokning";
 import { Behallare } from "@/komponenter/ui/Behallare";
 import { Gnista3D } from "@/komponenter/ui/Gnista3D";
-import { KnappLank } from "@/komponenter/ui/Knapp";
 
 /**
  * Avslutningen: ett mörkt band över hela bredden med en stor rubrik och en
@@ -67,9 +66,7 @@ export function KomIgang() {
             {sajt.uppstartsmote.platser.avslutning && (
               <BokaMoteKnapp variant="kontur" storlek="lg" className="max-sm:w-full" />
             )}
-            <KnappLank href={komIgangHref()} variant="ljus" storlek="lg" pil className="max-sm:order-first max-sm:w-full">
-              {komIgangEtikett()}
-            </KnappLank>
+            <KomIgangKnapp variant="ljus" storlek="lg" className="max-sm:order-first max-sm:w-full" />
           </div>
         </div>
       </Behallare>

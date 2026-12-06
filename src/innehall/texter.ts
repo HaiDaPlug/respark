@@ -240,14 +240,12 @@ export const texter = {
     pafyllning: (pris: string) => `Fler sms: ${pris} styck`,
     /** Under antalet sms: hur många oanvända som följer med till nästa månad. */
     sparade: (antal: number, period: string) => `Blir det sms över sparas upp till ${antal} till nästa ${period}.`,
-    smsNotis: "Ett långt sms kan räknas som flera.",
     ingarRubrik: "Det här ingår",
     ingar: [
       "Sms några dagar efter besöket",
       "Sms när det har gått länge sedan sist",
-      "Egna sms när du har lediga tider",
       "Se vilka som bokar efter sms:et",
-      "Sms ingår – köp fler när du vill",
+      "Personlig hjälp att komma igång",
     ],
     cta: "Kom igång",
     /** Knappen när en provperiod finns. */
@@ -314,7 +312,7 @@ export const texter = {
         : []),
       {
         fraga: "Vad händer om sms:en tar slut?",
-        svar: `${sajt.pris.inkluderadeSms} sms ingår varje ${sajt.pris.period}. Blir det sms över sparas upp till ${sajt.pris.sparadeSms} till nästa ${sajt.pris.period}, och du kan köpa fler när du vill.`,
+        svar: `${sajt.pris.inkluderadeSms} sms ingår varje ${sajt.pris.period}. Tar de slut skickas inga fler den månaden, och nästa ${sajt.pris.period} börjar du om på ${sajt.pris.inkluderadeSms}.`,
       },
       {
         /**
@@ -548,11 +546,11 @@ export const texter = {
     rubrik: "Få tillbaka dina kunder.",
     rubrikProdukt: "Tjänsten",
     rubrikKontakt: "Kontakt",
-    rubrikJuridik: "Villkor",
+    rubrikJuridik: "Information",
     integritet: "Integritetspolicy",
-    villkor: "Användarvillkor",
+    foretagsuppgifter: "Företagsuppgifter",
     orgnr: (nummer: string) => `Org.nr ${nummer}`,
-    /** Före bolagets namn längst ner: "En tjänst från Khyte". */
-    tjanstFran: "En tjänst från",
+    /** Längst ner, före företagets namn: "Respark är en tjänst som tillhandahålls av Khyte Automations." */
+    tillhandahallsAv: (produkt: string) => `${produkt} är en tjänst som tillhandahålls av`,
   },
 };

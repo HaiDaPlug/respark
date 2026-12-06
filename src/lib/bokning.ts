@@ -4,8 +4,9 @@
  */
 
 /**
- * Lägger till Calendlys inställningar för inbäddning: sidans färger (utan #)
- * och ingen egen cookie-ruta inne i panelen. Färgerna fungerar bara på
+ * Lägger till Calendlys inställningar för inbäddning: sidans färger (utan #).
+ * Calendlys egen fråga om kakor döljs INTE (sedan 2026-12-06): Calendly sätter
+ * egna kakor, och sidan har ingen egen fråga om samtycke. Färgerna fungerar bara på
  * Calendlys betalda planer – annars ignoreras de, och länken fungerar ändå.
  * Det som redan står i länken vinner (t.ex. primary_color från Calendlys
  * inbäddningskod), så sidans färger fyller bara i det som saknas.
@@ -22,7 +23,6 @@ export function bokningsUrl(
     const omSaknas = (namn: string, varde: string) => {
       if (!u.searchParams.has(namn)) u.searchParams.set(namn, varde);
     };
-    omSaknas("hide_gdpr_banner", "1");
     omSaknas("background_color", utanHash(farger.bakgrund));
     omSaknas("text_color", utanHash(farger.text));
     omSaknas("primary_color", utanHash(farger.accentMork));

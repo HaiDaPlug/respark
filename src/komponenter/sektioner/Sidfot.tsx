@@ -55,8 +55,8 @@ export async function Sidfot() {
                 </Link>
               </li>
               <li>
-                <Link href="/villkor" className={lankKlass}>
-                  {t.villkor}
+                <Link href="/foretagsuppgifter" className={lankKlass}>
+                  {t.foretagsuppgifter}
                 </Link>
               </li>
             </ul>
@@ -87,13 +87,13 @@ export async function Sidfot() {
       </Behallare>
 
       <Behallare className="border-t border-ink/10 py-5 text-[0.84rem] text-ink-soft">
-        {/* Vem som erbjuder tjänsten – öppet, med länk till bolaget och org.nr när det är bekräftat */}
+        {/* Vem som tillhandahåller tjänsten – öppet, med länk till företaget och org.nr när det är bekräftat */}
         <p>
           © {ar} {sajt.produktnamn}
           {foretag && (
             <>
               {" · "}
-              {t.tjanstFran}{" "}
+              {t.tillhandahallsAv(sajt.produktnamn)}{" "}
               {webbplats ? (
                 <a href={webbplats} className="text-ink underline-offset-4 hover:underline">
                   {foretag}
@@ -101,9 +101,10 @@ export async function Sidfot() {
               ) : (
                 foretag
               )}
+              .
             </>
           )}
-          {orgnr && <> · {t.orgnr(orgnr)}</>}
+          {orgnr && <> {t.orgnr(orgnr)}</>}
         </p>
       </Behallare>
 

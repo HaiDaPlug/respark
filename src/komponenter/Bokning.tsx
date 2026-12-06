@@ -22,7 +22,7 @@
  *   panelen öppnas och tillbaka till knappen när den stängs.
  * - Bara transform och opacity animeras.
  */
-import { CalendarDays, X } from "lucide-react";
+import { ArrowRight, CalendarDays, X } from "lucide-react";
 import {
   createContext,
   useCallback,
@@ -40,7 +40,8 @@ import { texter } from "@/innehall/texter";
 import { sajt } from "@/konfig/sajt";
 import { bokningsUrl } from "@/lib/bokning";
 import { klass } from "@/lib/klass";
-import { knappKlasser, type Knappvariant } from "@/komponenter/ui/Knapp";
+import { komIgangEtikett, komIgangHref } from "@/lib/lankar";
+import { KnappLank, knappKlasser, type Knappvariant } from "@/komponenter/ui/Knapp";
 
 /** Calendlys skript, som lägger window.Calendly. */
 const CALENDLY_SKRIPT = "https://assets.calendly.com/assets/external/widget.js";
@@ -231,6 +232,7 @@ function Panel({ url, oppen, startad, stang }: { url: string; oppen: boolean; st
  * vidOppning – körs när panelen öppnas, t.ex. för att stänga mobilmenyn.
  * aterfokus  – dit fokus går när panelen stängs, om inte till knappen själv
  *              (knappen i mobilmenyn finns inte kvar – då menyknappen).
+ * pil        – en pil efter texten i stället för kalendern före (KomIgangKnapp).
  */
 export function BokaMoteKnapp({
   variant = "primar",
@@ -239,6 +241,7 @@ export function BokaMoteKnapp({
   children,
   vidOppning,
   aterfokus,
+  pil = false,
 }: {
   variant?: Knappvariant;
   storlek?: "md" | "lg";
@@ -246,6 +249,7 @@ export function BokaMoteKnapp({
   children?: ReactNode;
   vidOppning?: () => void;
   aterfokus?: RefObject<HTMLElement | null>;
+  pil?: boolean;
 }) {
   const bokning = useContext(BokningContext);
   const url = sajt.uppstartsmote.url;
@@ -267,8 +271,58 @@ export function BokaMoteKnapp({
       aria-haspopup="dialog"
       className={knappKlasser(variant, storlek, className)}
     >
-      <CalendarDays aria-hidden className="size-4 shrink-0" strokeWidth={2.25} />
+      {!pil && <CalendarDays aria-hidden className="size-4 shrink-0" strokeWidth={2.25} />}
       {children ?? texter.bokning.knapp}
+      {pil && (
+        <ArrowRight
+          aria-hidden
+          className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+          strokeWidth={2.25}
+        />
+      )}
     </a>
+  );
+}
+
+/**
+ * "Kom igång". Vägen in är ett personligt uppstartsmöte (beslut 2026-12-06),
+ * så knappen öppnar bokningen direkt – samma panel som BokaMoteKnapp. Ingen
+ * "Kom igång"-knapp leder till registrering eller betalning.
+ *
+ * Saknas mötets länk (sajt.uppstartsmote.url) blir den en vanlig länk dit
+ * komIgangHref() pekar, så att knappen aldrig är död.
+ */
+export function KomIgangKnapp({
+  children,
+  pil = false,
+  ...ovrigt
+}: {
+  variant?: Knappvariant;
+  storlek?: "md" | "lg";
+  className?: string;
+  children?: ReactNode;
+  pil?: boolean;
+  vidOppning?: () => void;
+  aterfokus?: RefObject<HTMLElement | null>;
+}) {
+  const etikett = children ?? komIgangEtikett();
+  if (!sajt.uppstartsmote.url) {
+    return (
+      <KnappLank
+        href={komIgangHref()}
+        variant={ovrigt.variant}
+        storlek={ovrigt.storlek}
+        pil={pil}
+        className={ovrigt.className}
+        onClick={ovrigt.vidOppning}
+      >
+        {etikett}
+      </KnappLank>
+    );
+  }
+  return (
+    <BokaMoteKnapp {...ovrigt} pil>
+      {etikett}
+    </BokaMoteKnapp>
   );
 }

@@ -13,10 +13,9 @@ import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, typ
 import { ankare, texter } from "@/innehall/texter";
 import { sajt } from "@/konfig/sajt";
 import { klass } from "@/lib/klass";
-import { komIgangHref, visaKontakt } from "@/lib/lankar";
+import { visaKontakt } from "@/lib/lankar";
 import { Behallare } from "@/komponenter/ui/Behallare";
-import { BokaMoteKnapp } from "@/komponenter/Bokning";
-import { KnappLank } from "@/komponenter/ui/Knapp";
+import { BokaMoteKnapp, KomIgangKnapp } from "@/komponenter/Bokning";
 import { StartsidaLank } from "@/komponenter/ui/StartsidaLank";
 
 function lyssnaPaScroll(andrad: () => void) {
@@ -132,7 +131,7 @@ export function Navigering({ logga }: { logga: ReactNode }) {
                 <span className="max-xl:sr-only">{texter.bokning.kort}</span>
               </BokaMoteKnapp>
             )}
-            <KnappLank href={komIgangHref()}>{t.cta}</KnappLank>
+            <KomIgangKnapp>{t.cta}</KomIgangKnapp>
           </div>
 
           <button
@@ -196,9 +195,9 @@ export function Navigering({ logga }: { logga: ReactNode }) {
                       )}
                     </ul>
                   </nav>
-                  <KnappLank href={komIgangHref()} storlek="lg" pil className="mt-2 w-full" onClick={ga}>
+                  <KomIgangKnapp storlek="lg" className="mt-2 w-full" vidOppning={stang} aterfokus={menyknapp}>
                     {t.cta}
-                  </KnappLank>
+                  </KomIgangKnapp>
                   {sajt.uppstartsmote.platser.meny && (
                     <BokaMoteKnapp
                       variant="sekundar"
