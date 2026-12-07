@@ -1,7 +1,10 @@
 import { Fragment, type CSSProperties } from "react";
-import { texter } from "@/innehall/texter";
+import { ankare, texter } from "@/innehall/texter";
+import { sajt } from "@/konfig/sajt";
+import { KomIgangKnapp } from "@/komponenter/Bokning";
 import { HeroScen } from "@/komponenter/illustrationer/HeroScen";
 import { Behallare } from "@/komponenter/ui/Behallare";
+import { Gnista } from "@/komponenter/ui/Gnista";
 import { HeroEtikett } from "./HeroEtikett";
 import { LasVidarePil } from "./LasVidarePil";
 
@@ -32,7 +35,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-rubrik"
-      className="yta-hero relative isolate flex min-h-svh flex-col overflow-hidden [--telefon:min(16rem,60vw,calc((100svh-23rem)/2.2))] sm:[--telefon:min(18rem,calc((100svh-23rem)/2.2))] lg:min-h-[max(40rem,100svh)] lg:justify-center lg:[--telefon:min(20rem,38svh)]"
+      className="yta-hero relative isolate flex min-h-svh flex-col overflow-hidden [--telefon:min(16rem,60vw,calc((100svh-26rem)/2.2))] sm:[--telefon:min(18rem,calc((100svh-23rem)/2.2))] lg:min-h-[max(40rem,100svh)] lg:justify-center lg:[--telefon:min(20rem,38svh)]"
     >
       {/*
         Scenen. På mobil ovanför rubriken, på desktop till höger om den.
@@ -49,7 +52,7 @@ export function Hero() {
         </Behallare>
       </div>
 
-      <Behallare className="relative pt-4 pb-4 sm:pb-6 lg:py-20">
+      <Behallare className="relative pt-4 pb-7 sm:pb-6 lg:py-20">
         <div className="lg:max-w-[calc(100%-var(--telefon)-2rem)]">
           <div className="intro-sist">
             <HeroEtikett />
@@ -85,11 +88,35 @@ export function Hero() {
           >
             {t.kategori}
           </p>
+
+          {/*
+            Vägen in, direkt i heron (2026-12-07). En enda stark knapp: större
+            än sidans övriga, med loggans gnista i och ett varmt sken under
+            (gnistan är loggan – orange är fortfarande ingen färg för
+            gränssnittet). Bredvid står en tyst länk till "Så fungerar det",
+            och under knappen vad som händer när man trycker.
+          */}
+          <div className="intro-sist mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 sm:mt-7 lg:mt-9">
+            <span className="rounded-full shadow-[0_18px_38px_-14px_color-mix(in_oklab,var(--farg-accent-mork)_75%,transparent)] max-sm:w-full">
+              <KomIgangKnapp storlek="lg" className="h-14! px-8! text-[1.06rem]! max-sm:w-full">
+                <Gnista className="size-[1.15rem] transition-transform duration-500 ease-out group-hover:rotate-90" />
+                {t.cta}
+              </KomIgangKnapp>
+            </span>
+            <a
+              href={`#${ankare.saFungerarDet}`}
+              className="font-semibold text-ink underline decoration-ink/25 underline-offset-[6px] transition-colors hover:decoration-ink max-sm:hidden"
+            >
+              {t.seHur}
+            </a>
+          </div>
+          {/* På mobil ryms knappen på första skärmen bara utan raden under och utan pilen nedåt. */}
+          <p className="intro-sist mt-4 text-[0.9rem] text-ink-soft max-sm:hidden">{t.ctaNot(sajt.uppstartsmote.minuter)}</p>
         </div>
       </Behallare>
 
       {/* "Läs vidare": på mobil under texten, på desktop längst ner i mitten */}
-      <div className="intro-sist relative flex justify-center pb-4 sm:pb-6 lg:absolute lg:inset-x-0 lg:bottom-6 lg:pb-0">
+      <div className="intro-sist relative flex justify-center pb-4 max-sm:hidden sm:pb-6 lg:absolute lg:inset-x-0 lg:bottom-6 lg:pb-0">
         <LasVidarePil />
       </div>
     </section>

@@ -16,8 +16,22 @@
  * - "SMS" med gemener, som Språkrådet rekommenderar.
  */
 import { sajt } from "@/konfig/sajt";
+import { antalMedBokstaver, kronor, rabatteratPris } from "@/lib/pris";
 
 const p = sajt.produktnamn;
+
+/**
+ * Svaret på "Fungerar det med mitt bokningssystem?". Här står erbjudandets
+ * hela villkor (sajt.pris.intresseerbjudande), så att kortet längst ner på
+ * sidan kan vara kort: vad rabatten räknas på, från när, och vad priset blir.
+ */
+const svarAnnatSystem = (() => {
+  const grund = `I dag fungerar ${p} med Bokadirekt. Har du ett annat bokningssystem? Anmäl intresse längst ner på sidan, så hör vi av oss när vi har stöd för det.`;
+  const e = sajt.pris.visning === "bekraftad" ? sajt.pris.intresseerbjudande : null;
+  if (!e) return grund;
+  const { ordinarie, period, momstext } = sajt.pris;
+  return `${grund} Då får du ${e.rabattProcent} % rabatt på det ordinarie priset under dina första ${antalMedBokstaver(e.manader)} månader, räknat från att ditt abonnemang startar: ${kronor(rabatteratPris(ordinarie, e.rabattProcent))} per ${period} i stället för ${kronor(ordinarie)}, ${momstext}.`;
+})();
 
 /** Ankarlänkar till sektionerna. Används av menyn, knappar och sidfoten. */
 export const ankare = {
@@ -70,6 +84,11 @@ export const texter = {
     kategori: "Respark skickar ett SMS till kunder som inte har varit hos dig på ett tag.",
     /** Namnet på pilen nedåt i heron, för skärmläsare (pilen har ingen synlig text). */
     lasVidare: "Läs vidare",
+    /** Knappen i heron öppnar bokningen av uppstartsmötet, och raden under säger vad som händer. */
+    cta: "Kom igång",
+    ctaNot: (minuter: number) => `Kostnadsfritt uppstartsmöte på ${minuter} minuter. Ingen bindningstid.`,
+    /** Den tysta länken bredvid knappen, ner till "Så fungerar det". */
+    seHur: "Se hur det fungerar",
     partner: (forbund: string) => `Särskilt erbjudande för medlemmar i ${forbund}`,
     partnerLank: "Se medlemspriset",
   },
@@ -282,7 +301,7 @@ export const texter = {
       },
       {
         fraga: "Fungerar det med mitt bokningssystem?",
-        svar: `I dag fungerar ${p} med Bokadirekt. Har du ett annat bokningssystem? Boka ett möte med oss, så pratar vi om det.`,
+        svar: svarAnnatSystem,
       },
       {
         fraga: "Blir inte kunderna störda?",
@@ -361,23 +380,25 @@ export const texter = {
      * Lova ingen rabatt och nämn inget annat system vid namn förrän det är bestämt.
      */
     fraga: "Vilket bokningssystem använder du?",
-    text: "Vi hjälper dig hela vägen, från kundlistan till första SMS:et.",
+    /**
+     * Korten ska gå att läsa på ett ögonblick (2026-12-07: för mycket text,
+     * allt ville ha uppmärksamhet). En mening per kort och en knapp. Kortet
+     * för Bokadirekt är det starka; det andra är tystare, med erbjudandet som
+     * enda accent. Erbjudandets hela villkor står i frågan "Fungerar det med
+     * mitt bokningssystem?" (svarAnnatSystem), dit länken under knappen går.
+     */
     bokadirekt: {
       rubrik: "Jag använder Bokadirekt",
-      text: `${sajt.produktnamn} fungerar med Bokadirekt i dag. Boka ett kostnadsfritt uppstartsmöte, så hjälper vi dig att komma igång.`,
+      text: "Boka ett kostnadsfritt uppstartsmöte, så hjälper vi dig att komma igång.",
     },
     annat: {
       rubrik: "Jag använder ett annat bokningssystem",
-      text: "Vi vill kunna hjälpa fler. Berätta vilket bokningssystem du har, så undersöker vi vad vi kan göra för din verksamhet och hör av oss.",
+      text: "Anmäl intresse, så hör vi av oss när vi har stöd för ditt bokningssystem.",
       knapp: "Anmäl intresse",
-      /** Erbjudandet (sajt.pris.intresseerbjudande). Antalet månader skrivs med bokstäver upp till tolv. */
-      erbjudande: (procent: number, manader: string) =>
-        `Anmäl ditt intresse redan i dag och få ${procent} % rabatt under dina första ${manader} månader när vi har stöd för ditt bokningssystem.`,
-      /** Villkoren i liten text: vad rabatten räknas på, från när, och vad priset blir. */
-      erbjudandeVillkor: (ordinarie: string, rabatterat: string, period: string, momstext: string) =>
-        `Rabatten gäller det ordinarie priset, ${ordinarie} per ${period} ${momstext}, och räknas från att ditt abonnemang startar: ${rabatterat} per ${period}.`,
-      /** Under knappen, för den som inte har ett mejlprogram som öppnas. */
-      ellerMejla: "Eller mejla oss på",
+      /** Erbjudandet i en etikett (sajt.pris.intresseerbjudande). Antalet månader skrivs med bokstäver upp till tolv. */
+      erbjudande: (procent: number, manader: string) => `${procent} % rabatt i ${manader} månader`,
+      /** Den tysta länken under knappen, till villkoren bland frågorna. */
+      erbjudandeVillkor: "Så fungerar rabatten",
       /** Mejlet som knappen öppnar: ämnet och det förifyllda brevet. */
       amne: `Intresse för ${sajt.produktnamn} – annat bokningssystem`,
       brev: `Hej!\n\nJag är intresserad av ${sajt.produktnamn}.\n\nBokningssystem: \nVerksamhet: \nNamn: \nTelefon: \n`,
@@ -549,7 +570,7 @@ export const texter = {
         },
         {
           fraga: "Fungerar det med mitt bokningssystem?",
-          svar: `I dag fungerar ${p} med Bokadirekt. Har du ett annat bokningssystem? Boka ett möte med oss, så pratar vi om det.`,
+          svar: svarAnnatSystem,
         },
         {
           fraga: "Är fler SMS alltid bättre?",

@@ -2,8 +2,9 @@ import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { ankare, texter } from "@/innehall/texter";
 import { sajt } from "@/konfig/sajt";
-import { intresseAdresser, intresseHref, kontaktTelefon, telefonHref } from "@/lib/lankar";
-import { antalMedBokstaver, kronor, rabatteratPris } from "@/lib/pris";
+import { klass } from "@/lib/klass";
+import { intresseHref, kontaktTelefon, telefonHref } from "@/lib/lankar";
+import { antalMedBokstaver } from "@/lib/pris";
 import { BokaMoteKnapp } from "@/komponenter/Bokning";
 import { Behallare } from "@/komponenter/ui/Behallare";
 import { Gnista3D } from "@/komponenter/ui/Gnista3D";
@@ -31,7 +32,6 @@ export function KomIgang() {
   const t = texter.komIgang;
   const telefon = kontaktTelefon();
   const intresse = intresseHref();
-  const adresser = intresseAdresser();
   const erbjudande = sajt.pris.visning === "bekraftad" ? sajt.pris.intresseerbjudande : null;
   return (
     <section
@@ -54,45 +54,38 @@ export function KomIgang() {
         </div>
         <div className="mt-10 border-t border-bg/15 pt-8 lg:mt-14">
           <h3 className="font-display text-[1.45rem] font-bold tracking-[-0.025em] text-bg">{t.fraga}</h3>
-          <p className="mt-2 text-lead text-bg/75">{t.text}</p>
 
-          {/* De två vägarna in. Staplade på mobil, sida vid sida från md. */}
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <Vag rubrik={t.bokadirekt.rubrik} text={t.bokadirekt.text}>
+          {/*
+            De två vägarna in. Staplade på mobil, sida vid sida från md. Kortet
+            för Bokadirekt är det starka (ljusare yta, ljus knapp). Det andra
+            är tystare: bara en kant, en konturknapp och erbjudandet som enda
+            accent. Villkoren för erbjudandet står bland frågorna.
+          */}
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <Vag stark rubrik={t.bokadirekt.rubrik} text={t.bokadirekt.text}>
               <BokaMoteKnapp variant="ljus" storlek="lg" className="max-sm:w-full" />
             </Vag>
             {intresse && (
-              <Vag rubrik={t.annat.rubrik} text={t.annat.text}>
-                {erbjudande && (
-                  <div className="mb-6 border-l-2 border-accent-light pl-4">
-                    <p className="font-semibold text-bg">
-                      {t.annat.erbjudande(erbjudande.rabattProcent, antalMedBokstaver(erbjudande.manader))}
-                    </p>
-                    <p className="mt-2 text-[0.88rem] text-bg/65">
-                      {t.annat.erbjudandeVillkor(
-                        kronor(sajt.pris.ordinarie),
-                        kronor(rabatteratPris(sajt.pris.ordinarie, erbjudande.rabattProcent)),
-                        sajt.pris.period,
-                        sajt.pris.momstext,
-                      )}
-                    </p>
-                  </div>
-                )}
-                <KnappLank href={intresse} variant="kontur" storlek="lg" pil className="max-sm:w-full">
-                  {t.annat.knapp}
-                </KnappLank>
-                <p className="mt-3 text-[0.88rem] text-bg/65">
-                  {t.annat.ellerMejla}{" "}
-                  {adresser.map((adress, i) => (
-                    <span key={adress}>
-                      {i > 0 && " eller "}
-                      <a href={`mailto:${adress}`} className="text-bg underline decoration-bg/30 underline-offset-4 hover:decoration-bg">
-                        {adress}
-                      </a>
-                    </span>
-                  ))}
-                  .
-                </p>
+              <Vag
+                rubrik={t.annat.rubrik}
+                text={t.annat.text}
+                etikett={
+                  erbjudande ? t.annat.erbjudande(erbjudande.rabattProcent, antalMedBokstaver(erbjudande.manader)) : undefined
+                }
+              >
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <KnappLank href={intresse} variant="kontur" storlek="lg" pil className="max-sm:w-full">
+                    {t.annat.knapp}
+                  </KnappLank>
+                  {erbjudande && (
+                    <a
+                      href={`#${ankare.fragor}`}
+                      className="text-[0.9rem] text-bg/65 underline decoration-bg/25 underline-offset-4 transition-colors hover:text-bg hover:decoration-bg/60"
+                    >
+                      {t.annat.erbjudandeVillkor}
+                    </a>
+                  )}
+                </div>
               </Vag>
             )}
           </div>
@@ -117,13 +110,40 @@ export function KomIgang() {
   );
 }
 
-/** En väg in: ett kort på den mörka ytan med rubrik, en mening och knappen längst ner. */
-function Vag({ rubrik, text, children }: { rubrik: string; text: string; children: ReactNode }) {
+/**
+ * En väg in: ett kort på den mörka ytan med rubrik, en mening och knappen
+ * längst ner. stark = det kort som ska synas först. etikett = en liten
+ * markering över rubriken (erbjudandet).
+ */
+function Vag({
+  rubrik,
+  text,
+  etikett,
+  stark = false,
+  children,
+}: {
+  rubrik: string;
+  text: string;
+  etikett?: string;
+  stark?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <div className="flex flex-col rounded-[1.75rem] bg-bg/[0.06] p-6 ring-1 ring-bg/15 sm:p-8">
+    <div
+      className={klass(
+        "flex flex-col rounded-[1.75rem] p-6 sm:p-8",
+        stark ? "bg-bg/[0.09] ring-1 ring-bg/25" : "ring-1 ring-bg/12",
+      )}
+    >
+      {etikett && (
+        <p className="mb-4 inline-flex items-center gap-2 self-start rounded-full bg-accent-light/15 px-3 py-1 text-[0.82rem] font-semibold text-accent-light">
+          <span aria-hidden className="size-1.5 rounded-full bg-accent-light" />
+          {etikett}
+        </p>
+      )}
       <h4 className="font-display text-[1.2rem] font-bold tracking-[-0.02em] text-bg">{rubrik}</h4>
-      <p className="mt-2 text-bg/75">{text}</p>
-      <div className="mt-auto pt-6">{children}</div>
+      <p className="mt-2 max-w-[26rem] text-bg/70">{text}</p>
+      <div className="mt-auto pt-7">{children}</div>
     </div>
   );
 }
