@@ -62,7 +62,8 @@ export function Kundcase() {
   );
 }
 
-const SIFFRA = "font-display leading-[0.9] font-extrabold tracking-[-0.05em] text-detalj";
+/** Färgen sätts där siffran står: ljus i den mörka panelen, mörk i de små korten. Inte grön (2026-12-07). */
+const SIFFRA = "font-display leading-[0.9] font-extrabold tracking-[-0.05em]";
 
 /**
  * Till vänster vem och hur, och under det citatet. Till höger en panel med
@@ -97,22 +98,28 @@ function StortKort({ kc }: { kc: Case }) {
       </div>
 
       {kc.resultat.length > 0 && (
-        <div className="flex flex-col rounded-[1.5rem] bg-sand p-6 sm:p-8 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:p-10">
-          <p className="text-[0.85rem] font-semibold text-ink-soft">{t.ramar.siffror}</p>
-          <dl className="mt-5 divide-y divide-line">
+        // Siffrorna är kortets blickfång: en mörk panel med det varma skenet från
+        // avslutningen, och siffrorna stora och ljusa i den.
+        <div className="relative isolate flex flex-col overflow-hidden rounded-[1.5rem] bg-ink p-6 sm:p-8 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:p-10">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-40 -right-40 -z-10 size-[30rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--farg-accent)_38%,transparent),transparent)]"
+          />
+          <p className="text-[0.85rem] font-semibold text-bg/60">{t.ramar.siffror}</p>
+          <dl className="mt-5 divide-y divide-bg/15">
             {kc.resultat.map((r) => (
               // dt måste stå före dd i koden; siffran flyttas upp visuellt med order.
               <div key={r.etikett} className="flex flex-col py-6 first:pt-0 last:pb-0">
-                <dt className="order-2 mt-3 max-w-[22rem] text-ink">{r.etikett}</dt>
-                <dd className={`order-1 text-[clamp(3.5rem,2.6rem+3vw,5.5rem)] ${SIFFRA}`}>
+                <dt className="order-2 mt-3 max-w-[22rem] text-[1.05rem] text-bg/85">{r.etikett}</dt>
+                <dd className={`order-1 text-[clamp(4.25rem,3rem+4vw,7rem)] text-bg ${SIFFRA}`}>
                   <Raknare varde={r.varde} />
                 </dd>
-                {!gemensamPeriod && <dd className="order-3 mt-2 text-[0.85rem] text-ink-soft">{r.period}</dd>}
+                {!gemensamPeriod && <dd className="order-3 mt-2 text-[0.85rem] text-bg/60">{r.period}</dd>}
               </div>
             ))}
           </dl>
           {(gemensamPeriod || kc.matning) && (
-            <div className="mt-auto space-y-2 pt-8 text-[0.85rem] text-ink-soft">
+            <div className="mt-auto space-y-2 pt-8 text-[0.85rem] text-bg/60">
               {gemensamPeriod && <p>{gemensamPeriod}</p>}
               {kc.matning && <p>{kc.matning}</p>}
             </div>
@@ -154,7 +161,7 @@ function LitetKort({ kc }: { kc: Case }) {
       {forsta && (
         <dl className="mt-5 flex flex-col border-t border-line pt-5">
           <dt className="order-2 mt-2 text-ink">{forsta.etikett}</dt>
-          <dd className={`order-1 text-[clamp(2.75rem,2.2rem+1.6vw,3.5rem)] ${SIFFRA}`}>
+          <dd className={`order-1 text-[clamp(2.75rem,2.2rem+1.6vw,3.5rem)] text-ink ${SIFFRA}`}>
             <Raknare varde={forsta.varde} />
           </dd>
           <dd className="order-3 mt-2 text-[0.85rem] text-ink-soft">{forsta.period}</dd>
@@ -203,7 +210,7 @@ function Person({ citat }: { citat: NonNullable<Case["citat"]> }) {
           alt={citat.bild.alt}
           width={112}
           height={112}
-          className="size-11 shrink-0 rounded-full object-cover shadow-kort"
+          className="size-14 shrink-0 rounded-full object-cover shadow-kort"
         />
       )}
       <span className="flex flex-wrap gap-2">
