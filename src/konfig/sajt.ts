@@ -286,11 +286,11 @@ export const sajt = {
     ingenBindningstid: true,
     /**
      * Erbjudandet till den som anmäler intresse med ett annat bokningssystem
-     * än Bokadirekt (beslut 2026-12-06): rabatt på det ordinarie priset under
+     * än Bokadirekt (beslut 2026-12-06; 20 % sedan 2026-12-07, först 25 %): rabatt på det ordinarie priset under
      * de första månaderna, räknat från att abonnemanget startar, när systemet
      * har fått stöd. Gäller inte extra SMS. null = erbjudandet visas inte.
      */
-    intresseerbjudande: { rabattProcent: 25, manader: 6 } as { rabattProcent: number; manader: number } | null,
+    intresseerbjudande: { rabattProcent: 20, manader: 6 } as { rabattProcent: number; manader: number } | null,
     /** Gratis provperiod i dagar. null = inte bestämd (en platshållare visar var den ska stå). */
     provperiodDagar: null as number | null,
   },
